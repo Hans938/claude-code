@@ -10,7 +10,7 @@ import os
 import tempfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
@@ -31,6 +31,7 @@ TMP.mkdir(exist_ok=True)
 FONTS = {  # (latin, east-asian)
     "sans": ("Microsoft YaHei", "Microsoft YaHei"),
     "light": ("Segoe UI Light", "Microsoft YaHei Light"),
+    "head": ("Segoe UI", "Microsoft YaHei"),
 }
 
 FONT_DIR = Path(os.environ.get("PREVIEW_FONT_DIR", "/tmp/fonts"))
@@ -39,6 +40,8 @@ _PREVIEW_FILES = {
     ("sans", True): "NotoSansCJKsc-Bold.otf",
     ("light", False): "NotoSansCJKsc-Light.otf",
     ("light", True): "NotoSansCJKsc-Regular.otf",
+    ("head", False): "NotoSansCJKsc-Regular.otf",
+    ("head", True): "NotoSansCJKsc-Bold.otf",
 }
 
 
@@ -256,12 +259,15 @@ class Deck:
             pic.name = name
         if self.draw:
             size = (int(round(w * S)), int(round(h * S)))
-            im = Image.open(path).convert("RGB").resize(size, Image.LANCZOS)
-            mask = None
+            src = Image.open(path)
+            has_alpha = src.mode in ("RGBA", "LA") or "transparency" in src.info
+            im = src.convert("RGBA" if has_alpha else "RGB").resize(size, Image.LANCZOS)
+            mask = im.getchannel("A") if has_alpha else None      # translucent PNGs blend into the preview
             if radius:
-                mask = Image.new("L", size, 0)
-                ImageDraw.Draw(mask).rounded_rectangle([0, 0, size[0] - 1, size[1] - 1], radius=radius * S, fill=255)
-            self.img.paste(im, (int(round(x * S)), int(round(y * S))), mask)
+                rmask = Image.new("L", size, 0)
+                ImageDraw.Draw(rmask).rounded_rectangle([0, 0, size[0] - 1, size[1] - 1], radius=radius * S, fill=255)
+                mask = ImageChops.multiply(mask, rmask) if mask else rmask
+            self.img.paste(im.convert("RGB"), (int(round(x * S)), int(round(y * S))), mask)
         return pic
 
     def donut(self, x, y, d, percent, color, rest="E7E2D6", hole=74, name=None):
