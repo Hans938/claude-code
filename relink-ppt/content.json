@@ -11,39 +11,69 @@
   "slide1": {
     "headline": "〔待填〕一句话标题：Relink 为谁、解决什么问题、带来什么改变",
     "subline": "〔待填〕副标题：一句场景或关键数据，让听众 5 秒内看懂",
+    "keywords": ["〔关键词〕", "〔关键词〕", "〔关键词〕"],
+    "problem_lead": "〔待填〕一句话点出现状：谁、在什么场景下、遇到什么困难",
     "problems": [
-      { "title": "〔待填〕痛点一", "body": "〔待填〕具体表现，加一条数据或事实依据。" },
-      { "title": "〔待填〕痛点二", "body": "〔待填〕具体表现，加一条数据或事实依据。" },
-      { "title": "〔待填〕痛点三", "body": "〔待填〕具体表现，加一条数据或事实依据。" }
+      { "tag": "痛点 01", "title": "〔待填〕痛点一", "body": "〔待填〕具体表现，加一条数据或事实依据。" },
+      { "tag": "痛点 02", "title": "〔待填〕痛点二", "body": "〔待填〕具体表现，加一条数据或事实依据。" },
+      { "tag": "痛点 03", "title": "〔待填〕痛点三", "body": "〔待填〕具体表现，加一条数据或事实依据。" }
     ],
-    "impact_label": "IMPACT",
-    "impact": "〔待填〕不解决的后果：成本、时间或体验上的损失"
+    "circles": [
+      { "label": "谁受影响", "value": "〔人群〕" },
+      { "label": "损失多少", "value": "〔数据〕" }
+    ],
+    "impact": "〔待填〕不解决的后果，用一句话说清"
   },
   "slide2": {
-    "solution_lead": "〔待填〕一句话说明 Relink 是什么，以及它和现有做法最大的不同。",
-    "flow": [
-      { "tag": "INPUT", "title": "〔待填〕输入", "body": "〔待填〕Relink 接收什么：数据来源、触发条件或用户操作。" },
-      { "tag": "RELINK", "title": "〔待填〕核心能力", "body": "〔待填〕Relink 做了什么：关键模块、算法或流程。" },
-      { "tag": "OUTPUT", "title": "〔待填〕输出", "body": "〔待填〕用户最终得到什么：结果、界面或自动执行的动作。" }
+    "solution_lead": "〔待填〕用两三句话说明 Relink 是什么、核心思路是什么，以及它和现有做法最大的不同。",
+    "map_title": "方案全景",
+    "map": {
+      "link_label": "〔待填〕联动方式",
+      "scopes": ["〔待填〕范围一", "〔待填〕范围二"],
+      "core": { "tag": "核心能力", "name": "〔待填〕核心模块", "note": "〔待填〕一句话说明它做什么" },
+      "modules": [
+        { "tag": "模块", "name": "〔待填〕模块一", "note": "〔待填〕作用" },
+        { "tag": "模块", "name": "〔待填〕模块二", "note": "〔待填〕作用" },
+        { "tag": "模块", "name": "〔待填〕模块三", "note": "〔待填〕作用" }
+      ],
+      "principle": "〔待填〕一句设计原则",
+      "axis": ["输入", "Relink 处理流程", "输出"],
+      "outputs": { "title": "〔待填〕输出", "items": ["〔待填〕", "〔待填〕", "〔待填〕", "〔待填〕"] },
+      "reach": { "title": "〔待填〕对接方", "value": "〔数字〕", "caption": "〔待填〕单位或说明" }
+    },
+    "demo_lead": "〔待填〕一句话说明演示场景：谁在用、从哪里开始、看到什么结果。",
+    "demo_steps": [
+      { "title": "〔步骤一〕", "body": "〔待填〕观众会看到什么" },
+      { "title": "〔步骤二〕", "body": "〔待填〕观众会看到什么" },
+      { "title": "〔步骤三〕", "body": "〔待填〕观众会看到什么" },
+      { "title": "〔步骤四〕", "body": "〔待填〕观众会看到什么" }
     ],
+    "demo_title": "Demo 画面",
     "demo_image": null,
     "demo_image_hint": "〔待插入〕Demo 截图或录屏封面",
-    "demo_steps": [
-      { "title": "〔待填〕演示步骤一", "body": "〔待填〕操作是什么，观众会看到什么。" },
-      { "title": "〔待填〕演示步骤二", "body": "〔待填〕操作是什么，观众会看到什么。" },
-      { "title": "〔待填〕演示步骤三", "body": "〔待填〕操作是什么，观众会看到什么。" }
-    ],
-    "demo_link_label": "Demo",
-    "demo_link": "〔待填〕演示地址或运行方式"
+    "demo_link": "〔待填〕演示地址"
   },
   "slide3": {
-    "lead": "〔待填〕一句话总结 Relink 带来的价值：谁受益、受益多少、多快见效。",
-    "benefits": [
-      { "who": "〔待填〕受益方一", "metric": "〔数据〕", "unit": "", "title": "〔待填〕收益标题", "body": "〔待填〕与现状相比改善了什么，数据从哪里来。" },
-      { "who": "〔待填〕受益方二", "metric": "〔数据〕", "unit": "", "title": "〔待填〕收益标题", "body": "〔待填〕与现状相比改善了什么，数据从哪里来。" },
-      { "who": "〔待填〕受益方三", "metric": "〔数据〕", "unit": "", "title": "〔待填〕收益标题", "body": "〔待填〕与现状相比改善了什么，数据从哪里来。" }
+    "groups": [
+      { "label": "〔分类一〕", "tagline": "〔待填〕这一类收益的一句话概括", "span": 2 },
+      { "label": "〔分类二〕", "tagline": "〔待填〕这一类收益的一句话概括", "span": 2 }
     ],
-    "closing_label": "Bottom Line",
+    "rows": ["收益内容", "依据", "关键指标"],
+    "benefits": [
+      { "title": "〔待填〕受益方一", "image": "assets/hero.jpg", "focus": [0.62, 0.45],
+        "what": "〔待填〕与现状相比改善了什么。", "points": ["〔待填〕依据一", "〔待填〕依据二"],
+        "metric_label": "〔指标名〕", "metric": "〔数据〕", "percent": null },
+      { "title": "〔待填〕受益方二", "image": "assets/col_window.jpg", "focus": [0.5, 0.55],
+        "what": "〔待填〕与现状相比改善了什么。", "points": ["〔待填〕依据一", "〔待填〕依据二"],
+        "metric_label": "〔指标名〕", "metric": "〔数据〕", "percent": null },
+      { "title": "〔待填〕受益方三", "image": "assets/col_lounge.jpg", "focus": [0.55, 0.6],
+        "what": "〔待填〕与现状相比改善了什么。", "points": ["〔待填〕依据一", "〔待填〕依据二"],
+        "metric_label": "〔指标名〕", "metric": "〔数据〕", "percent": null },
+      { "title": "〔待填〕受益方四", "image": "assets/col_harbour.jpg", "focus": [0.45, 0.42],
+        "what": "〔待填〕与现状相比改善了什么。", "points": ["〔待填〕依据一", "〔待填〕依据二"],
+        "metric_label": "〔指标名〕", "metric": "〔数据〕", "percent": null }
+    ],
+    "closing_label": "BOTTOM LINE",
     "closing": "〔待填〕一句话收尾：Relink 让谁、在什么事情上、变得怎样。"
   }
 }

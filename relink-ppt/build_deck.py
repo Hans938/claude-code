@@ -1,548 +1,322 @@
 #!/usr/bin/env python3
-"""Build the 3-slide Relink deck: presentation layout (full-width 16:9, large type) in a
-Cathay Pacific colour theme (jade / slate / sand).
+"""Build the 3-slide Relink deck in a Cathay Pacific colour theme (jade / slate / sand).
 
     python build_deck.py            # writes Relink-E097.pptx (+ preview PNGs if fonts are found)
 
-All wording lives in content.json. Any string that starts with 〔 is treated as
-an unfilled placeholder and is drawn in grey, so it is obvious what is missing.
+Page designs follow three report-style references:
+  slide 1  sky backdrop, two text blocks joined by a centre line, tagged entries, slogan between glows
+  slide 2  "portfolio" diagram: linked header chips, tinted module panel, outlined side boxes, step tiles
+  slide 3  overview table: grouped banners, colour-barred columns with photos, row labels, doughnut charts
 
-Preview PNGs are an approximation drawn with Pillow (PowerPoint is the source of
-truth). They need CJK fonts; point PREVIEW_FONT_DIR at a folder that contains
-NotoSansCJKsc-{Regular,Bold,Light}.otf.
+All wording lives in content.json. Any string that starts with 〔 is an unfilled placeholder
+and is drawn in grey (white on dark fills), so it is obvious what is missing.
 """
 import json
-import os
 import sys
-import tempfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
-from pptx import Presentation
-from pptx.dml.color import RGBColor
-from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
-from pptx.enum.dml import MSO_LINE
-from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
-from pptx.oxml.ns import qn
-from pptx.oxml.xmlchemy import OxmlElement
-from pptx.util import Emu, Inches, Pt
+from PIL import Image, ImageDraw, ImageFilter
+
+from deckkit import Deck, H, TMP, W, is_ph
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "Relink-E097.pptx"
 
-# ---- page geometry (inches) -------------------------------------------------
-W, H = 13.333, 7.5
-CX, CW = 0.70, 11.93      # content column (full width)
+CX, CW = 0.70, 11.93      # content column
 CR = CX + CW
 
-# ---- palette (Cathay Pacific: jade #005D63 is the brand colour; the rest are supporting tones)
+# ---- palette: jade #005D63 is Cathay's brand colour; the rest are supporting tones ----------
 JADE = "005D63"
+JADE_DARK = "00474C"
 JADE_MID = "3F8583"
-BRONZE = "8C7A4F"
+GOLD = "9A7B3C"
+STEEL = "4C6272"
 SLATE = "2D2D2D"
-DARK = "2D2D2D"
 TEXT = "454545"
 GREY = "6B6B6B"
-LINE = "A69F8F"
-BAR = "C9C2B2"
+LINE = "C9C2B2"
+BAR = "BDB5A3"
+SAND = "E9E3D3"
+SAND_LIGHT = "F6F0E2"
+MIST = "E1EDEB"
+COOL = "E4EAF0"
+LEAF = "EAF1E2"
 PALE = "F7F5F0"
-MIST = "E8F1F0"           # light jade tint
-MIST_LINE = "6FA3A2"
 WHITE = "FFFFFF"
-PH = "A3A3A3"             # unfilled placeholder text
-
-FONTS = {  # (latin, east-asian)
-    "sans": ("Microsoft YaHei", "Microsoft YaHei"),
-    "light": ("Segoe UI Light", "Microsoft YaHei Light"),   # headings: light geometric sans, as in Cathay material
-}
-
-# ---- preview ----------------------------------------------------------------
-S = 144  # px per inch -> 1920x1080
-FONT_DIR = Path(os.environ.get("PREVIEW_FONT_DIR", "/tmp/fonts"))
-_PREVIEW_FILES = {
-    ("sans", False): "NotoSansCJKsc-Regular.otf",
-    ("sans", True): "NotoSansCJKsc-Bold.otf",
-    ("light", False): "NotoSansCJKsc-Light.otf",
-    ("light", True): "NotoSansCJKsc-Regular.otf",
-}
-
-
-def _find_preview_fonts():
-    found = {}
-    for key, fname in _PREVIEW_FILES.items():
-        hits = list(FONT_DIR.rglob(fname)) if FONT_DIR.exists() else []
-        if not hits:
-            return None
-        found[key] = str(hits[0])
-    return found
-
-
-PREVIEW_FONTS = _find_preview_fonts()
-_font_cache = {}
-
-
-def pfont(kind, bold, size_pt):
-    key = (kind, bool(bold), round(size_pt * 2))
-    if key not in _font_cache:
-        _font_cache[key] = ImageFont.truetype(PREVIEW_FONTS[(kind, bool(bold))], int(round(size_pt / 72 * S)))
-    return _font_cache[key]
-
-
-def rgb(hexstr):
-    return tuple(int(hexstr[i:i + 2], 16) for i in (0, 2, 4))
-
-
-def is_ph(s):
-    return isinstance(s, str) and s.startswith("〔")
-
-
-def _tokens(s):
-    out, buf = [], ""
-    for ch in s:
-        if ord(ch) > 0x2E7F:          # CJK & full-width: breakable anywhere
-            if buf:
-                out.append(buf)
-                buf = ""
-            out.append(ch)
-        elif ch == " ":
-            out.append(buf + ch)
-            buf = ""
-        else:
-            buf += ch
-    if buf:
-        out.append(buf)
-    return out
-
-
-def _wrap(s, font, max_px, spc_px=0.0):
-    lines, cur, cur_w = [], "", 0.0
-    for tok in _tokens(s):
-        tw = font.getlength(tok) + spc_px * len(tok)
-        if cur and cur_w + tw > max_px:
-            lines.append(cur.rstrip())
-            cur, cur_w = tok, tw
-        else:
-            cur, cur_w = cur + tok, cur_w + tw
-    if cur:
-        lines.append(cur.rstrip())
-    return lines or [""]
-
-
-class Deck:
-    def __init__(self):
-        self.prs = Presentation()
-        self.prs.slide_width = Inches(W)
-        self.prs.slide_height = Inches(H)
-        self.blank = self.prs.slide_layouts[6]
-        self.previews = []
-        self.warnings = []
-        self.slide = None
-        self.img = None
-        self.draw = None
-
-    # -- slides ---------------------------------------------------------------
-    def new_slide(self):
-        self.slide = self.prs.slides.add_slide(self.blank)
-        if PREVIEW_FONTS:
-            self.img = Image.new("RGB", (int(W * S), int(H * S)), "white")
-            self.draw = ImageDraw.Draw(self.img)
-            self.previews.append(self.img)
-        return self.slide
-
-    def _warn(self, msg):
-        self.warnings.append(f"slide {len(self.prs.slides)}: {msg}")
-
-    # -- shapes ---------------------------------------------------------------
-    def _style(self, shp, fill, line, lw, dash):
-        shp.shadow.inherit = False
-        if fill:
-            shp.fill.solid()
-            shp.fill.fore_color.rgb = RGBColor.from_string(fill)
-        else:
-            shp.fill.background()
-        if line:
-            shp.line.color.rgb = RGBColor.from_string(line)
-            shp.line.width = Pt(lw)
-            if dash:
-                shp.line.dash_style = MSO_LINE.DASH
-        else:
-            shp.line.fill.background()
-
-    def rect(self, x, y, w, h, fill=None, line=None, lw=0.75, dash=False, name=None):
-        shp = self.slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
-        self._style(shp, fill, line, lw, dash)
-        if name:
-            shp.name = name
-        if self.draw:
-            box = [x * S, y * S, (x + w) * S, (y + h) * S]
-            px = max(1, round(lw / 72 * S))
-            if fill:
-                self.draw.rectangle(box, fill=rgb(fill))
-            if line and not dash:
-                self.draw.rectangle(box, outline=rgb(line), width=px)
-            elif line:
-                self._dashed_box(box, rgb(line), px)
-        return shp
-
-    def _dashed_box(self, box, color, px, on=10, off=7):
-        x0, y0, x1, y1 = box
-        for (ax, ay, bx, by) in ((x0, y0, x1, y0), (x1, y0, x1, y1), (x1, y1, x0, y1), (x0, y1, x0, y0)):
-            length = abs(bx - ax) + abs(by - ay)
-            dx, dy = (bx - ax) / length, (by - ay) / length
-            t = 0
-            while t < length:
-                e = min(t + on, length)
-                self.draw.line([ax + dx * t, ay + dy * t, ax + dx * e, ay + dy * e], fill=color, width=px)
-                t += on + off
-
-    def oval(self, x, y, w, h, fill, name=None):
-        shp = self.slide.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x), Inches(y), Inches(w), Inches(h))
-        self._style(shp, fill, None, 0, False)
-        if name:
-            shp.name = name
-        if self.draw:
-            self.draw.ellipse([x * S, y * S, (x + w) * S, (y + h) * S], fill=rgb(fill))
-        return shp
-
-    def line(self, x1, y1, x2, y2, color=LINE, lw=0.75):
-        ln = self.slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
-        ln.line.color.rgb = RGBColor.from_string(color)
-        ln.line.width = Pt(lw)
-        if self.draw:
-            self.draw.line([x1 * S, y1 * S, x2 * S, y2 * S], fill=rgb(color), width=max(1, round(lw / 72 * S)))
-        return ln
-
-    def chevron(self, x, yc, w=0.24, h=0.62, fill=SLATE):
-        """Solid right-pointing triangle used as the flow arrow."""
-        pts = [(x, yc - h / 2), (x + w, yc), (x, yc + h / 2)]
-        fb = self.slide.shapes.build_freeform(Inches(pts[0][0]), Inches(pts[0][1]))
-        fb.add_line_segments([(Inches(px), Inches(py)) for px, py in pts[1:]], close=True)
-        shp = fb.convert_to_shape()
-        self._style(shp, fill, None, 0, False)
-        if self.draw:
-            self.draw.polygon([(px * S, py * S) for px, py in pts], fill=rgb(fill))
-        return shp
-
-    def image(self, path, x, y, w, h, name=None):
-        pic = self.slide.shapes.add_picture(str(path), Inches(x), Inches(y), Inches(w), Inches(h))
-        if name:
-            pic.name = name
-        if self.draw:
-            im = Image.open(path).convert("RGB").resize((int(round(w * S)), int(round(h * S))), Image.LANCZOS)
-            self.img.paste(im, (int(round(x * S)), int(round(y * S))))
-        return pic
-
-    # -- text -----------------------------------------------------------------
-    def text(self, x, y, w, h, paras, size=10, color=TEXT, bold=False, font="sans", align="l",
-             anchor="t", ls=None, spc=0.0, italic=False, ph=True, name=None):
-        """paras: str | [str | [(text, {size,color,bold}), ...]].
-        A str paragraph wraps; a list-of-runs paragraph is a single line."""
-        if isinstance(paras, str):
-            paras = [paras]
-        ls = ls or round(size * 1.5, 1)
-        latin, ea = FONTS[font]
-
-        tb = self.slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
-        if name:
-            tb.name = name
-        tf = tb.text_frame
-        tf.word_wrap = True
-        tf.auto_size = MSO_AUTO_SIZE.NONE
-        tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = Emu(0)
-        tf.vertical_anchor = {"t": MSO_ANCHOR.TOP, "m": MSO_ANCHOR.MIDDLE, "b": MSO_ANCHOR.BOTTOM}[anchor]
-
-        norm = []
-        for para in paras:
-            runs = [(para, {})] if isinstance(para, str) else list(para)
-            norm.append((runs, isinstance(para, str)))
-
-        for i, (runs, _) in enumerate(norm):
-            p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-            p.alignment = {"l": PP_ALIGN.LEFT, "c": PP_ALIGN.CENTER, "r": PP_ALIGN.RIGHT}[align]
-            p.line_spacing = Pt(runs[0][1].get("ls", ls))
-            for txt, st in runs:
-                r = p.add_run()
-                r.text = txt
-                f = r.font
-                f.size = Pt(st.get("size", size))
-                f.bold = st.get("bold", bold)
-                f.italic = italic
-                c = st.get("color", color)
-                if ph and is_ph(txt):
-                    c = PH
-                f.color.rgb = RGBColor.from_string(c)
-                f.name = latin
-                rPr = r._r.get_or_add_rPr()
-                latin_el = rPr.find(qn("a:latin"))
-                ea_el = OxmlElement("a:ea")
-                ea_el.set("typeface", ea)
-                latin_el.addnext(ea_el)
-                cs_el = OxmlElement("a:cs")
-                cs_el.set("typeface", latin)
-                ea_el.addnext(cs_el)
-                if spc:
-                    rPr.set("spc", str(int(spc * 100)))
-
-        if self.draw:
-            self._preview_text(x, y, w, h, norm, size, color, bold, font, align, anchor, ls, spc, ph)
-        return tb
-
-    def _preview_text(self, x, y, w, h, norm, size, color, bold, font, align, anchor, ls, spc, ph):
-        spc_px = spc / 72 * S
-        max_px = w * S
-        lines = []  # (segments[(text, font, color)], width_px, line_height_px, size_px)
-        for runs, wraps in norm:
-            p_ls = runs[0][1].get("ls", ls) / 72 * S
-            if wraps:
-                txt, st = runs[0]
-                fnt = pfont(font, st.get("bold", bold), st.get("size", size))
-                col = PH if (ph and is_ph(txt)) else st.get("color", color)
-                # wrap a little tighter than the real box: PowerPoint's fonts differ from the preview's
-                for ln in _wrap(txt, fnt, max_px * 0.95, spc_px):
-                    lw_ = fnt.getlength(ln) + spc_px * len(ln)
-                    lines.append(([(ln, fnt, col)], lw_, p_ls, st.get("size", size) / 72 * S))
-            else:
-                segs, tot, big = [], 0.0, 0.0
-                for txt, st in runs:
-                    fnt = pfont(font, st.get("bold", bold), st.get("size", size))
-                    col = PH if (ph and is_ph(txt)) else st.get("color", color)
-                    segs.append((txt, fnt, col))
-                    tot += fnt.getlength(txt) + spc_px * len(txt)
-                    big = max(big, st.get("size", size) / 72 * S)
-                if tot > max_px:
-                    self._warn(f"single-line text too wide ({tot / S:.2f}in > {w:.2f}in): {''.join(r[0] for r in runs)[:30]}")
-                lines.append((segs, tot, p_ls, big))
-
-        total_h = sum(l[2] for l in lines)
-        if total_h > h * S + 2:
-            first = lines[0][0][0][0]
-            self._warn(f"text overflows its box ({total_h / S:.2f}in > {h:.2f}in): {first[:24]}")
-        top = y * S
-        if anchor == "m":
-            top += (h * S - total_h) / 2
-        elif anchor == "b":
-            top += h * S - total_h
-        for segs, lw_, lh, size_px in lines:
-            if align == "c":
-                cx = x * S + (max_px - lw_) / 2
-            elif align == "r":
-                cx = x * S + max_px - lw_
-            else:
-                cx = x * S
-            base = top + lh * 0.5 + size_px * 0.36   # approximate baseline of an exact-spaced line
-            for txt, fnt, col in segs:
-                if spc_px:
-                    for ch in txt:
-                        self.draw.text((cx, base), ch, font=fnt, fill=rgb(col), anchor="ls")
-                        cx += fnt.getlength(ch) + spc_px
-                else:
-                    self.draw.text((cx, base), txt, font=fnt, fill=rgb(col), anchor="ls")
-                    cx += fnt.getlength(txt)
-            top += lh
-
-    # -- output ---------------------------------------------------------------
-    def save(self):
-        self.prs.save(OUT)
-        print(f"wrote {OUT.relative_to(HERE)}  ({len(self.prs.slides)} slides)")
-        if self.previews:
-            pdir = HERE / "preview"
-            pdir.mkdir(exist_ok=True)
-            for i, im in enumerate(self.previews, 1):
-                im.save(pdir / f"slide-{i}.png", optimize=True)
-            print(f"wrote preview/slide-1..{len(self.previews)}.png (approximate rendering)")
-        else:
-            print("preview skipped: CJK preview fonts not found (set PREVIEW_FONT_DIR)")
-        for wmsg in self.warnings:
-            print("WARNING:", wmsg)
-        return not self.warnings
+CATS = [JADE, JADE_MID, GOLD, STEEL]      # category colours for tags, columns and charts
 
 
 # =============================================================================
 # shared page furniture
 # =============================================================================
-def footer(d, c, idx):
-    m, n = c["meta"], len(c["sections"])
-    y = 7.06
-    d.line(CX, y, CR, y, color=BAR)
-    d.rect(CX, y + 0.165, 0.26, 0.035, fill=JADE)
-    # project wordmark; swap in an official logo here if you have the rights to use one
-    d.text(CX + 0.36, y + 0.06, 3.5, 0.25,
-           [[(m["name"], {"color": JADE, "bold": True}), ("    " + m["code"], {"color": GREY})]],
-           size=10, anchor="m", ls=14, spc=1.5)
-    d.text(CR - 6.2, y + 0.06, 5.4, 0.25, c["sections"][idx], size=10, color=GREY, align="r", anchor="m", ls=14)
-    d.text(CR - 0.7, y + 0.06, 0.7, 0.25, f"{idx + 1} / {n}", size=10, bold=True, color=DARK, align="r",
-           anchor="m", ls=14)
+def header(d, c, idx):
+    m = c["meta"]
+    d.text(CR - 6.6, 0.24, 6.2, 0.24, f'{m["code"]} {m["name"]}   |   {idx + 1}. {c["sections"][idx]}',
+           size=9, color=GREY, align="r", anchor="m", ls=13)
+    d.text(CR - 0.32, 0.20, 0.32, 0.32, str(idx + 1), size=13, color=SLATE, align="r", anchor="m", ls=18)
 
 
-def page_title(d, text, y=0.48):
-    d.text(CX, y, 9.0, 0.72, text, size=34, color=JADE, font="light", anchor="m", ls=46, name="Title")
+def page_title(d, x, text, w=5.0):
+    d.text(x, 0.50, w, 0.58, text, size=30, color=JADE, font="light", anchor="m", ls=40)
 
 
-def section_title(d, y, text):
-    d.text(CX, y, 9.0, 0.55, text, size=27, color=JADE, font="light", anchor="m", ls=36)
+def bullet_heading(d, x, y, text, w=3.0):
+    d.dot(x + 0.06, y + 0.12, 0.12, JADE)
+    d.text(x + 0.22, y, w, 0.24, text, size=12, bold=True, color=SLATE, anchor="m", ls=16)
 
 
-def lead(d, y, text, name):
-    d.text(CX, y, CW, 0.66, text, size=16, color=TEXT, ls=23, name=name)
+def pill(d, x, y, w, h, text, fill, size=10):
+    d.rect(x, y, w, h, fill=fill, radius=h / 2)
+    d.text(x, y, w, h, text, size=size, bold=True, color=WHITE, align="c", anchor="m", ls=size + 3, ph=False)
 
 
 # =============================================================================
-# slide 1 - The Headline & The Problem
+# slide 1 - The Headline & The Problem (sky backdrop)
 # =============================================================================
-def hero_photo(w_in, h_in):
-    """Crop the apron photo to the tail and rear fuselage, for the panel beside the headline."""
-    src = Image.open(HERE / "assets" / "hero.jpg").convert("RGB")
-    sw, sh = src.size
-    x0 = int(sw * 0.385)
-    cw_px = sw - x0
-    ch_px = int(round(cw_px * h_in / w_in))
-    bottom = int(sh * 0.78)
-    top = max(0, bottom - ch_px)
-    photo = src.crop((x0, top, sw, top + ch_px)).resize((cw_px * 2, ch_px * 2), Image.LANCZOS)
-    out = Path(tempfile.gettempdir()) / "relink_hero_photo.jpg"   # build artefact, embedded into the pptx
-    photo.save(out, quality=90)
+GLOW_X, GLOW_Y, GLOW_R = (1.85, 11.48), 6.12, 0.98
+
+
+def sky_background():
+    """Sky photo with a soft white veil over the text area and two glows for the bottom call-outs."""
+    src = Image.open(HERE / "assets" / "sky.jpg").convert("RGB").resize((1920, 1080), Image.LANCZOS)
+    w, h = src.size
+    white = Image.new("RGB", src.size, "white")
+    veil = Image.new("L", src.size, 0)
+    vd = ImageDraw.Draw(veil)
+    for yy in range(h):
+        t = yy / h
+        a = 95 if t < 0.55 else max(0.0, 95 * (1 - (t - 0.55) / 0.25))
+        vd.line([(0, yy), (w, yy)], fill=int(a))
+    src = Image.composite(white, src, veil)
+    glow = Image.new("L", src.size, 0)
+    gd = ImageDraw.Draw(glow)
+    k = w / W
+    for gx in GLOW_X:
+        gd.ellipse([(gx - GLOW_R) * k, (GLOW_Y - GLOW_R) * k, (gx + GLOW_R) * k, (GLOW_Y + GLOW_R) * k], fill=240)
+    src = Image.composite(white, src, glow.filter(ImageFilter.GaussianBlur(24)))
+    out = TMP / "sky_background.jpg"
+    src.save(out, quality=88)
     return out
 
 
 def slide1(d, c):
     s = c["slide1"]
     d.new_slide()
+    d.image(sky_background(), 0, 0, W, H, name="Sky background")
+    header(d, c, 0)
 
-    # headline: jade panel on the left, photo on the right
-    ph_h, pw = 3.75, 6.20
-    d.rect(0, 0, pw, ph_h, fill=JADE, name="Headline panel")
-    d.image(hero_photo(W - pw, ph_h), pw, 0, W - pw, ph_h, name="Hero photo")
-    tw = pw - CX - 0.40
-    d.text(CX, 0.55, tw, 0.24, "THE HEADLINE", size=11, bold=True, color=WHITE, ls=15, spc=2.5, ph=False)
-    d.line(CX, 0.90, CX + 0.60, 0.90, color=WHITE, lw=1.5)
-    d.text(CX, 1.03, tw, 1.70, s["headline"], size=28, bold=True, color=WHITE, ls=40, ph=False, name="Headline")
-    d.text(CX, 2.85, tw, 0.64, s["subline"], size=15, color=WHITE, ls=22, ph=False, name="Subline")
+    gx = W / 2                                   # centre line both blocks hang from
+    d.line(gx, 0, gx, 4.85, WHITE, lw=2.5)
 
-    # problem: three pain points and what they cost
-    section_title(d, 3.98, "The Problem")
-    y0 = 4.74
-    gap = 0.40
-    cw_ = (CW - 2 * gap) / 3
+    # left block: the headline
+    d.text(CX, 0.78, 3.0, 0.52, "The Headline", size=28, color=SLATE, font="light", anchor="m", ls=38)
+    d.line(3.48, 1.06, gx, 1.06, SLATE)
+    d.dot(gx, 1.06, 0.085, SLATE)
+    d.text(CX, 1.44, 5.55, 1.56, s["headline"], size=26, bold=True, color=JADE_DARK, ls=37, name="Headline")
+    d.text(CX, 3.10, 5.55, 0.62, s["subline"], size=14, color=SLATE, ls=21, name="Subline")
+    px = CX
+    for i, kw in enumerate(s["keywords"][:3]):
+        pill(d, px, 3.96, 1.50, 0.30, kw, CATS[i], size=10.5)
+        px += 1.65
+
+    # right block: the problem, hung a little lower
+    rx = 7.15
+    d.dot(gx, 1.56, 0.085, SLATE)
+    d.line(gx, 1.56, rx - 0.10, 1.56, SLATE)
+    d.text(rx, 1.30, 3.2, 0.52, "The Problem", size=28, color=SLATE, font="light", anchor="m", ls=38)
+    d.text(rx, 1.90, CR - rx, 0.55, s["problem_lead"], size=13, bold=True, color=SLATE, ls=19, name="Problem lead")
+    y = 2.56
     for i, pr in enumerate(s["problems"][:3]):
-        x = CX + i * (cw_ + gap)
-        d.rect(x, y0, cw_, 0.045, fill=BAR)
-        d.text(x, y0 + 0.12, 0.62, 0.42, f"{i + 1:02d}", size=24, color=JADE, font="light", anchor="m", ls=30)
-        d.text(x + 0.66, y0 + 0.12, cw_ - 0.66, 0.42, pr["title"], size=18, bold=True, color=DARK, anchor="m", ls=26)
-        d.text(x, y0 + 0.62, cw_, 0.86, pr["body"], size=14, color=TEXT, ls=20)
+        pill(d, rx, y + 0.02, 1.20, 0.26, pr["tag"], CATS[i])
+        d.text(rx + 1.36, y, CR - rx - 1.36, 0.30, pr["title"], size=13, bold=True, color=SLATE, anchor="m", ls=18)
+        d.text(rx + 1.36, y + 0.31, CR - rx - 1.36, 0.48, pr["body"], size=11.5, color=TEXT, ls=17)
+        y += 0.76
 
-    iy, ih, lw_ = 6.34, 0.58, 1.55
-    d.rect(CX, iy, lw_, ih, fill=JADE, name="Impact label")
-    d.text(CX, iy, lw_, ih, s["impact_label"], size=11, bold=True, color=WHITE, align="c", anchor="m", ls=15,
-           spc=2.5, ph=False)
-    d.rect(CX + lw_, iy, CW - lw_, ih, fill=MIST)
-    d.text(CX + lw_ + 0.28, iy, CW - lw_ - 0.50, ih, s["impact"], size=15, bold=True, color=DARK, anchor="m",
-           ls=22, name="Impact")
-    footer(d, c, 0)
+    # bottom: who / how much in the glows, the consequence between them
+    for gxi, circ in zip(GLOW_X, s["circles"][:2]):
+        d.text(gxi - 0.85, GLOW_Y - 0.50, 1.70, 0.28, circ["label"], size=12, color=SLATE, align="c", anchor="m", ls=17)
+        d.text(gxi - 0.85, GLOW_Y - 0.20, 1.70, 0.50, circ["value"], size=22, bold=True, color=JADE_DARK,
+               align="c", anchor="m", ls=30)
+    d.text(3.10, 5.02, W - 6.20, 0.94, s["impact"], size=24, color=JADE, font="light", align="c", anchor="m",
+           ls=33, name="Impact")
 
 
 # =============================================================================
-# slide 2 - The Solution & The Demo
+# slide 2 - The Solution & The Demo (portfolio diagram)
 # =============================================================================
 def slide2(d, c):
     s = c["slide2"]
+    mp = s["map"]
     d.new_slide()
-    page_title(d, "The Solution")
-    lead(d, 1.26, s["solution_lead"], "Solution lead")
+    header(d, c, 1)
+    lx, lr, rx = CX, 8.20, 8.75
+    page_title(d, lx, "The Solution")
+    page_title(d, rx, "The Demo", w=CR - rx)
+    d.line(8.475, 0.62, 8.475, 6.95, LINE)
+    d.text(lx, 1.20, lr - lx, 0.80, s["solution_lead"], size=12.5, color=TEXT, ls=19, name="Solution lead")
+    d.text(rx, 1.20, CR - rx, 0.80, s["demo_lead"], size=12.5, color=TEXT, ls=19, name="Demo lead")
 
-    gap = 0.60
-    bw = (CW - 2 * gap) / 3
-    y0, y1 = 2.10, 3.88
-    for i, st in enumerate(s["flow"][:3]):
-        x = CX + i * (bw + gap)
-        core = i == 1
-        d.rect(x, y0, bw, y1 - y0, fill=JADE if core else PALE, line=None if core else BAR)
-        d.text(x + 0.22, y0 + 0.15, bw - 0.44, 0.22, st["tag"], size=11, bold=True, color=WHITE if core else JADE,
-               anchor="m", ls=15, spc=2.5, ph=not core)
-        d.text(x + 0.22, y0 + 0.44, bw - 0.44, 0.38, st["title"], size=18, bold=True,
-               color=WHITE if core else DARK, anchor="m", ls=26, ph=not core)
-        d.text(x + 0.22, y0 + 0.88, bw - 0.44, 0.84, st["body"], size=14, color=WHITE if core else TEXT, ls=20,
-               ph=not core)
-        if i < 2:
-            d.chevron(x + bw + (gap - 0.26) / 2, (y0 + y1) / 2, w=0.26, h=0.66, fill=JADE)
+    # ---- solution map ---------------------------------------------------------
+    bullet_heading(d, lx, 2.14, s["map_title"])
+    chips = [(0.70, 2.20), (2.28, 5.35)]
+    box_a, box_b = (5.62, 6.82), (6.94, 8.20)
+    py0, py1 = 3.38, 6.45
 
-    section_title(d, 4.06, "The Demo")
-    fy, fh, fw = 4.72, 2.20, 4.20
+    # connector: one line, a drop with a dot onto every linked part
+    ly = 2.72
+    drops = [sum(chips[0]) / 2, sum(chips[1]) / 2, sum(box_a) / 2, sum(box_b) / 2]
+    d.line(drops[0], ly, drops[-1], ly, JADE, lw=1.0)
+    for dx in drops:
+        d.line(dx, ly, dx, 2.93, JADE, lw=1.0)
+        d.dot(dx, 2.93, 0.085, JADE)
+    lcx = (drops[1] + drops[2]) / 2
+    d.rect(lcx - 0.95, ly - 0.13, 1.90, 0.26, fill=WHITE)
+    d.text(lcx - 0.95, ly - 0.13, 1.90, 0.26, mp["link_label"], size=10.5, bold=True, color=JADE, align="c",
+           anchor="m", ls=14)
+
+    for (x0, x1), label in zip(chips, mp["scopes"][:2]):
+        d.rect(x0, 3.02, x1 - x0, 0.28, fill=SAND)
+        d.text(x0, 3.02, x1 - x0, 0.28, label, size=11, bold=True, color=SLATE, align="c", anchor="m", ls=15)
+    for (x0, x1), key in ((box_a, "outputs"), (box_b, "reach")):
+        d.text(x0 - 0.04, 3.00, x1 - x0 + 0.08, 0.32, mp[key]["title"], size=10.5, bold=True, color=JADE,
+               align="c", anchor="m", ls=14)
+
+    # tinted panel: one core capability above three supporting modules
+    d.rect(0.70, py0, 4.65, py1 - py0, fill=PALE, name="Solution panel")
+    core_y1 = 4.93
+    d.rect(0.70, py0, 4.10, core_y1 - py0, fill=MIST)
+    core = mp["core"]
+    d.text(0.80, py0 + 0.12, 3.90, 0.24, core["tag"], size=11, color=TEXT, align="c", anchor="m", ls=15)
+    d.text(0.80, py0 + 0.42, 3.90, 0.52, core["name"], size=22, bold=True, color=JADE, align="c", anchor="m", ls=30,
+           name="Core module")
+    d.text(0.90, py0 + 1.00, 3.70, 0.42, core["note"], size=10.5, color=GREY, align="c", ls=15)
+    tiles = [(0.70, 2.20, SAND_LIGHT), (2.20, 3.50, COOL), (3.50, 4.80, LEAF)]
+    for (x0, x1, tint), mod in zip(tiles, mp["modules"][:3]):
+        d.rect(x0, core_y1, x1 - x0, py1 - core_y1, fill=tint)
+        d.text(x0 + 0.08, core_y1 + 0.12, x1 - x0 - 0.16, 0.22, mod["tag"], size=10, color=TEXT, align="c",
+               anchor="m", ls=14)
+        d.text(x0 + 0.08, core_y1 + 0.38, x1 - x0 - 0.16, 0.52, mod["name"], size=13, bold=True, color=SLATE,
+               align="c", anchor="m", ls=18)
+        d.text(x0 + 0.08, core_y1 + 0.96, x1 - x0 - 0.16, 0.42, mod["note"], size=10, color=GREY, align="c", ls=14.5)
+    d.rect(4.92, py0 + 0.14, 0.31, py1 - py0 - 0.28, fill=JADE_MID, name="Principle strip")
+    d.text(4.92, py0 + 0.14, 0.31, py1 - py0 - 0.28, mp["principle"], size=10.5, bold=True, color=WHITE, align="c",
+           anchor="m", ls=15, ph=False, vert=True)
+
+    d.line(0.70, 6.68, 4.80, 6.68, SLATE, arrow="both")
+    ax = mp["axis"]
+    d.text(0.70, 6.74, 1.2, 0.22, ax[0], size=10, color=SLATE, anchor="m", ls=14)
+    d.text(0.70, 6.74, 4.10, 0.22, ax[1], size=10, color=SLATE, align="c", anchor="m", ls=14)
+    d.text(3.60, 6.74, 1.2, 0.22, ax[2], size=10, color=SLATE, align="r", anchor="m", ls=14)
+
+    # outlined side boxes: what comes out, and how far it reaches
+    (ax0, ax1), (bx0, bx1) = box_a, box_b
+    d.rect(ax0, py0, ax1 - ax0, py1 - py0, line=JADE)
+    iy = py0 + 0.24
+    for item in mp["outputs"]["items"][:4]:
+        d.rect(ax0 + 0.12, iy, ax1 - ax0 - 0.24, 0.52, fill=MIST, radius=0.07)
+        d.text(ax0 + 0.16, iy, ax1 - ax0 - 0.32, 0.52, item, size=10, color=SLATE, align="c", anchor="m", ls=14)
+        iy += 0.69
+    d.rect(bx0, py0, bx1 - bx0, py1 - py0, line=JADE)
+    d.text(bx0, 4.36, bx1 - bx0, 0.60, mp["reach"]["value"], size=21, bold=True, color=SLATE, align="c",
+           anchor="m", ls=30, name="Reach value")
+    d.text(bx0 + 0.10, 5.00, bx1 - bx0 - 0.20, 0.62, mp["reach"]["caption"], size=10, color=GREY, align="c", ls=14.5)
+
+    # ---- demo -----------------------------------------------------------------
+    tw = (CR - rx - 0.20) / 2
+    for i, st in enumerate(s["demo_steps"][:4]):
+        x = rx + (i % 2) * (tw + 0.20)
+        y = 2.14 + (i // 2) * 1.14
+        d.rect(x, y, tw, 0.30, fill=STEEL)
+        d.text(x + 0.05, y, tw - 0.10, 0.30, f'{i + 1:02d}   {st["title"]}', size=10.5, bold=True, color=WHITE,
+               align="c", anchor="m", ls=14, ph=False)
+        d.rect(x, y + 0.30, tw, 0.70, line=LINE)
+        d.text(x + 0.10, y + 0.30, tw - 0.20, 0.70, st["body"], size=10.5, color=TEXT, align="c", anchor="m", ls=15)
+
+    bullet_heading(d, rx, 4.50, s["demo_title"], w=1.5)
+    d.text(rx + 1.75, 4.50, CR - rx - 1.75, 0.24, [[("▶  ", {"color": JADE, "bold": True}), (s["demo_link"], {})]],
+           size=10, color=TEXT, align="r", anchor="m", ls=14, name="Demo link")
+    fy, fh, fw = 4.86, 2.09, CR - rx
     if s.get("demo_image") and (HERE / s["demo_image"]).exists():
-        d.rect(CX, fy, fw, fh, fill=PALE, line=BAR)
+        d.rect(rx, fy, fw, fh, fill=PALE, line=LINE)
         im = Image.open(HERE / s["demo_image"])
         r = min((fw - 0.1) / im.width, (fh - 0.1) / im.height)
         iw, ih = im.width * r, im.height * r
-        d.image(HERE / s["demo_image"], CX + (fw - iw) / 2, fy + (fh - ih) / 2, iw, ih, name="Demo screenshot")
+        d.image(HERE / s["demo_image"], rx + (fw - iw) / 2, fy + (fh - ih) / 2, iw, ih, name="Demo screenshot")
     else:
-        d.rect(CX, fy, fw, fh, fill=PALE, line=LINE, dash=True, name="Demo screenshot frame")
-        d.text(CX + 0.3, fy, fw - 0.6, fh, s["demo_image_hint"], size=13, color=GREY, align="c", anchor="m", ls=20)
-
-    sx = CX + fw + 0.40
-    sw = CR - sx
-    row = 0.62
-    for i, st in enumerate(s["demo_steps"][:3]):
-        y = fy + i * row
-        d.line(sx, y, CR, y, color=BAR)
-        d.text(sx, y + 0.08, 0.60, 0.46, f"{i + 1:02d}", size=22, color=JADE, font="light", anchor="m", ls=30)
-        d.text(sx + 0.70, y + 0.07, sw - 0.70, 0.27, st["title"], size=15, bold=True, color=DARK, anchor="m", ls=19)
-        d.text(sx + 0.70, y + 0.34, sw - 0.70, 0.23, st["body"], size=13, color=TEXT, anchor="m", ls=16.5)
-    d.line(sx, fy + 3 * row, CR, fy + 3 * row, color=BAR)
-    ly, lh = fy + fh - 0.30, 0.30
-    d.rect(sx, ly, sw, lh, fill=MIST)
-    d.text(sx + 0.16, ly, sw - 0.32, lh,
-           [[("▶  " + s["demo_link_label"] + "   ", {"color": JADE, "bold": True}), (s["demo_link"], {})]],
-           size=12, color=TEXT, anchor="m", ls=17, name="Demo link")
-    footer(d, c, 1)
+        d.rect(rx, fy, fw, fh, fill=PALE, line=BAR, dash=True, name="Demo screenshot frame")
+        d.text(rx + 0.3, fy, fw - 0.6, fh, s["demo_image_hint"], size=11, color=GREY, align="c", anchor="m", ls=17)
 
 
 # =============================================================================
-# slide 3 - Benefits
+# slide 3 - Benefits (overview table)
 # =============================================================================
 def slide3(d, c):
     s = c["slide3"]
     d.new_slide()
-    page_title(d, "Benefits")
-    lead(d, 1.26, s["lead"], "Benefits lead")
+    header(d, c, 2)
+    page_title(d, CX, "Benefits")
 
-    accents = [JADE, JADE_MID, BRONZE]
-    gap = 0.40
-    cw_ = (CW - 2 * gap) / 3
-    y0, y1 = 2.12, 5.50
-    for i, b in enumerate(s["benefits"][:3]):
-        x = CX + i * (cw_ + gap)
-        a = accents[i]
-        d.rect(x, y0, cw_, y1 - y0, line=BAR)
-        d.rect(x, y0, cw_, 0.08, fill=a)
-        ix, iw = x + 0.24, cw_ - 0.48
-        d.text(ix, y0 + 0.26, iw, 0.24, b["who"], size=12, bold=True, color=a, anchor="m", ls=16)
-        runs = [(b["metric"], {"size": 46, "bold": True, "color": a, "ls": 60})]
-        if b.get("unit"):
-            runs.append((" " + b["unit"], {"size": 16, "color": GREY}))
-        d.text(ix, y0 + 0.56, iw, 0.90, [runs], size=46, anchor="m", ls=60, name=f"Metric {i + 1}")
-        d.line(ix, y0 + 1.60, ix + iw, y0 + 1.60, color=BAR)
-        d.text(ix, y0 + 1.74, iw, 0.38, b["title"], size=18, bold=True, color=DARK, anchor="m", ls=26)
-        d.text(ix, y0 + 2.22, iw, 1.12, b["body"], size=14, color=TEXT, ls=20)
+    n = 4
+    x0 = 1.95
+    cw = (CR - x0) / n
 
-    cy, chh = 5.74, 1.16
-    d.rect(CX, cy, CW, chh, fill=JADE, name="Bottom line")
-    d.text(CX, cy + 0.15, CW, 0.22, s["closing_label"].upper(), size=11, bold=True, color=WHITE, align="c",
-           anchor="m", ls=15, spc=2.5, ph=False)
-    d.text(CX + 0.6, cy + 0.40, CW - 1.2, 0.70, s["closing"], size=19, bold=True, color=WHITE, align="c",
-           anchor="m", ls=25, ph=False, name="Closing")
-    footer(d, c, 2)
+    # group banners over the columns they cover
+    by, bh, col = 1.24, 0.40, 0
+    for g in s["groups"]:
+        span = g.get("span", 2)
+        gx0 = x0 + col * cw + (0.05 if col else 0)
+        gx1 = x0 + (col + span) * cw - (0.05 if col + span < n else 0)
+        d.rect(gx0, by, gx1 - gx0, bh, line=JADE)
+        d.rect(gx0 + 0.06, by + 0.06, 1.45, bh - 0.12, fill=JADE)
+        d.text(gx0 + 0.06, by + 0.06, 1.45, bh - 0.12, g["label"], size=11, bold=True, color=WHITE, align="c",
+               anchor="m", ls=15, spc=1.0, ph=False)
+        d.text(gx0 + 1.60, by, gx1 - gx0 - 1.70, bh, g["tagline"], size=11.5, color=SLATE, align="c", anchor="m", ls=16)
+        col += span
 
+    ty, y_photo, photo_h = 1.84, 2.34, 0.98
+    r1, r2, r3, r_end = 3.42, 4.27, 5.12, 6.55
+    for yy in (r1, r2, r3, r_end):
+        d.line(CX, yy, CR, yy, LINE)
+    for i in range(n + 1):
+        d.line(x0 + i * cw, ty, x0 + i * cw, r_end, LINE)
+    for (ya, yb), label in zip(((r1, r2), (r2, r3), (r3, r_end)), s["rows"]):
+        d.rect(CX, ya + 0.05, 0.07, yb - ya - 0.10, fill=BAR)
+        d.text(CX + 0.17, ya + 0.10, x0 - CX - 0.25, 0.50, label, size=11, bold=True, color=SLATE, ls=15.5)
 
-def main():
-    content = json.loads((HERE / "content.json").read_text(encoding="utf-8"))
-    d = Deck()
-    slide1(d, content)
-    slide2(d, content)
-    slide3(d, content)
-    ok = d.save()
-    todo = sum(1 for v in _walk(content) if is_ph(v))
-    if todo:
-        print(f"note: {todo} placeholder strings in content.json are still unfilled")
-    sys.exit(0 if ok else 1)
+    for i, b in enumerate(s["benefits"][:n]):
+        x, a = x0 + i * cw, CATS[i]
+        ix, iw = x + 0.12, cw - 0.24
+        d.rect(x + 0.04, ty, cw - 0.08, 0.07, fill=a)
+        d.text(ix, ty + 0.11, iw, 0.34, b["title"], size=14, color=SLATE, align="c", anchor="m", ls=19)
+        img = HERE / b["image"] if b.get("image") else None
+        if img and img.exists():
+            d.image(img, ix, y_photo, iw, photo_h, focus=tuple(b.get("focus", (0.5, 0.5))), radius=0.06,
+                    name=f"Photo {i + 1}")
+        else:
+            d.rect(ix, y_photo, iw, photo_h, fill=PALE, line=BAR, dash=True)
+            d.text(ix, y_photo, iw, photo_h, "〔待插入〕图片", size=10, color=GREY, align="c", anchor="m", ls=14)
+        d.text(ix, r1 + 0.08, iw, 0.70, b["what"], size=11, color=TEXT, ls=16.5)
+        points = [[("・", {"color": a, "bold": True}), (p, {})] for p in b.get("points", [])[:3]]
+        if points:
+            d.text(ix, r2 + 0.08, iw, 0.70, points, size=11, color=TEXT, ls=16.5)
+
+        dd = 1.22
+        dx, dy = x + (cw - dd) / 2, r3 + 0.10
+        d.donut(dx, dy, dd, b.get("percent"), a, name=f"Metric chart {i + 1}")
+        d.text(dx + 0.15, dy + 0.29, dd - 0.30, 0.17, b["metric_label"], size=8, color=GREY, align="c", anchor="m", ls=11)
+        d.text(dx + 0.15, dy + 0.46, dd - 0.30, 0.30, b["metric"], size=15, bold=True, color=SLATE, align="c",
+               anchor="m", ls=21, name=f"Metric {i + 1}")
+        if b.get("metric_note"):
+            d.text(dx + 0.15, dy + 0.76, dd - 0.30, 0.17, b["metric_note"], size=8, color=GREY, align="c",
+                   anchor="m", ls=11)
+
+    cy, chh = 6.70, 0.38
+    d.rect(CX, cy, CW, chh, line=JADE, name="Bottom line")
+    d.rect(CX + 0.06, cy + 0.06, 1.45, chh - 0.12, fill=JADE)
+    d.text(CX + 0.06, cy + 0.06, 1.45, chh - 0.12, s["closing_label"], size=10, bold=True, color=WHITE, align="c",
+           anchor="m", ls=14, spc=1.0, ph=False)
+    d.text(CX + 1.65, cy, CW - 1.80, chh, s["closing"], size=12.5, bold=True, color=SLATE, align="c", anchor="m",
+           ls=17, name="Closing")
 
 
 def _walk(o):
@@ -554,6 +328,19 @@ def _walk(o):
             yield from _walk(v)
     else:
         yield o
+
+
+def main():
+    content = json.loads((HERE / "content.json").read_text(encoding="utf-8"))
+    d = Deck()
+    slide1(d, content)
+    slide2(d, content)
+    slide3(d, content)
+    ok = d.save(OUT, HERE / "preview")
+    todo = sum(1 for v in _walk(content) if is_ph(v))
+    if todo:
+        print(f"note: {todo} placeholder strings in content.json are still unfilled")
+    sys.exit(0 if ok else 1)
 
 
 if __name__ == "__main__":
