@@ -10,13 +10,29 @@
   ],
   "slide1": {
     "headline": "〔待填〕一句话标题：Relink 为谁、解决什么问题、带来什么改变",
-    "subline": "〔待填〕副标题：一句场景或关键数据，让听众 5 秒内看懂",
-    "keywords": ["〔关键词〕", "〔关键词〕", "〔关键词〕"],
-    "problem_lead": "〔待填〕一句话点出现状：谁、在什么场景下、遇到什么困难",
+    "headline_points": [
+      { "tag": "对象", "text": "〔待填〕为谁服务" },
+      { "tag": "场景", "text": "〔待填〕在什么场景下使用" },
+      { "tag": "方案", "text": "〔待填〕用什么方式解决" },
+      { "tag": "结果", "text": "〔待填〕带来什么改变" }
+    ],
+    "headline_thumbs": [
+      { "image": "assets/thumb_hall.jpg", "focus": [0.45, 0.6] },
+      { "image": "assets/thumb_gate.jpg", "focus": [0.6, 0.45] },
+      { "image": "assets/col_lounge.jpg", "focus": [0.6, 0.6] },
+      { "image": "assets/col_harbour.jpg", "focus": [0.45, 0.42] }
+    ],
+    "problem_lead": "〔待填〕用两三行点出现状：谁、在什么场景下、遇到什么困难，现有做法为什么行不通",
     "problems": [
-      { "tag": "痛点 01", "title": "〔待填〕痛点一", "body": "〔待填〕具体表现，加一条数据或事实依据。" },
-      { "tag": "痛点 02", "title": "〔待填〕痛点二", "body": "〔待填〕具体表现，加一条数据或事实依据。" },
-      { "tag": "痛点 03", "title": "〔待填〕痛点三", "body": "〔待填〕具体表现，加一条数据或事实依据。" }
+      { "tag": "痛点", "key": "01", "text": "〔待填〕具体表现，加一条数据或事实" },
+      { "tag": "痛点", "key": "02", "text": "〔待填〕具体表现，加一条数据或事实" },
+      { "tag": "痛点", "key": "03", "text": "〔待填〕具体表现，加一条数据或事实" },
+      { "tag": "根因", "key": "04", "text": "〔待填〕这些痛点背后的共同原因" }
+    ],
+    "problem_thumbs": [
+      { "image": "assets/hero.jpg", "focus": [0.62, 0.45] },
+      { "image": "assets/col_window.jpg", "focus": [0.5, 0.55] },
+      { "image": "assets/thumb_phone.jpg", "focus": [0.75, 0.5] }
     ],
     "circles": [
       { "label": "谁受影响", "value": "〔人群〕" },
@@ -25,28 +41,32 @@
     "impact": "〔待填〕不解决的后果，用一句话说清"
   },
   "slide2": {
-    "solution_lead": "〔待填〕用两三句话说明 Relink 是什么、核心思路是什么，以及它和现有做法最大的不同。",
+    "solution_cols": [
+      { "label": "是什么", "text": "〔待填〕Relink 是什么、核心思路是什么，两三句话。" },
+      { "label": "有何不同", "text": "〔待填〕和现有做法相比最大的不同，两三句话。" }
+    ],
     "map_title": "方案全景",
     "map": {
       "link_label": "〔待填〕联动方式",
       "scopes": ["〔待填〕范围一", "〔待填〕范围二"],
       "core": { "tag": "核心能力", "name": "〔待填〕核心模块", "note": "〔待填〕一句话说明它做什么" },
       "modules": [
-        { "tag": "模块", "name": "〔待填〕模块一", "note": "〔待填〕作用" },
-        { "tag": "模块", "name": "〔待填〕模块二", "note": "〔待填〕作用" },
-        { "tag": "模块", "name": "〔待填〕模块三", "note": "〔待填〕作用" }
+        { "tag": "模块", "name": "〔模块一〕", "note": "〔待填〕作用" },
+        { "tag": "模块", "name": "〔模块二〕", "note": "〔待填〕作用" },
+        { "tag": "模块", "name": "〔模块三〕", "note": "〔待填〕作用" }
       ],
       "principle": "〔待填〕一句设计原则",
       "axis": ["输入", "Relink 处理流程", "输出"],
+      "vaxis": ["高", "〔维度〕", "低"],
       "outputs": { "title": "〔待填〕输出", "items": ["〔待填〕", "〔待填〕", "〔待填〕", "〔待填〕"] },
-      "reach": { "title": "〔待填〕对接方", "value": "〔数字〕", "caption": "〔待填〕单位或说明" }
+      "reach": { "title": "〔待填〕对接方", "value": "〔数字〕", "caption": "〔待填〕说明" }
     },
-    "demo_lead": "〔待填〕一句话说明演示场景：谁在用、从哪里开始、看到什么结果。",
+    "demo_lead": "〔待填〕演示场景：谁在用、从哪里开始、看到什么结果。",
     "demo_steps": [
-      { "title": "〔步骤一〕", "body": "〔待填〕观众会看到什么" },
-      { "title": "〔步骤二〕", "body": "〔待填〕观众会看到什么" },
-      { "title": "〔步骤三〕", "body": "〔待填〕观众会看到什么" },
-      { "title": "〔步骤四〕", "body": "〔待填〕观众会看到什么" }
+      { "title": "〔步骤一〕", "body": "〔待填〕画面内容" },
+      { "title": "〔步骤二〕", "body": "〔待填〕画面内容" },
+      { "title": "〔步骤三〕", "body": "〔待填〕画面内容" },
+      { "title": "〔步骤四〕", "body": "〔待填〕画面内容" }
     ],
     "demo_title": "Demo 画面",
     "demo_image": null,
@@ -55,23 +75,26 @@
   },
   "slide3": {
     "groups": [
-      { "label": "〔分类一〕", "tagline": "〔待填〕这一类收益的一句话概括", "span": 2 },
+      { "label": "〔分类一〕", "tagline": "〔待填〕这一类收益的一句话概括", "span": 3 },
       { "label": "〔分类二〕", "tagline": "〔待填〕这一类收益的一句话概括", "span": 2 }
     ],
-    "rows": ["收益内容", "依据", "关键指标"],
+    "rows": ["收益内容", "依据", "关键指标", "关联模块"],
     "benefits": [
       { "title": "〔待填〕受益方一", "image": "assets/hero.jpg", "focus": [0.62, 0.45],
         "what": "〔待填〕与现状相比改善了什么。", "points": ["〔待填〕依据一", "〔待填〕依据二"],
-        "metric_label": "〔指标名〕", "metric": "〔数据〕", "percent": null },
+        "metric_label": "〔指标名〕", "metric": "〔数据〕", "percent": null, "metric_note": "", "chips": ["〔模块〕", "〔模块〕"] },
       { "title": "〔待填〕受益方二", "image": "assets/col_window.jpg", "focus": [0.5, 0.55],
         "what": "〔待填〕与现状相比改善了什么。", "points": ["〔待填〕依据一", "〔待填〕依据二"],
-        "metric_label": "〔指标名〕", "metric": "〔数据〕", "percent": null },
+        "metric_label": "〔指标名〕", "metric": "〔数据〕", "percent": null, "metric_note": "", "chips": ["〔模块〕", "〔模块〕"] },
       { "title": "〔待填〕受益方三", "image": "assets/col_lounge.jpg", "focus": [0.55, 0.6],
         "what": "〔待填〕与现状相比改善了什么。", "points": ["〔待填〕依据一", "〔待填〕依据二"],
-        "metric_label": "〔指标名〕", "metric": "〔数据〕", "percent": null },
+        "metric_label": "〔指标名〕", "metric": "〔数据〕", "percent": null, "metric_note": "", "chips": ["〔模块〕", "〔模块〕"] },
       { "title": "〔待填〕受益方四", "image": "assets/col_harbour.jpg", "focus": [0.45, 0.42],
         "what": "〔待填〕与现状相比改善了什么。", "points": ["〔待填〕依据一", "〔待填〕依据二"],
-        "metric_label": "〔指标名〕", "metric": "〔数据〕", "percent": null }
+        "metric_label": "〔指标名〕", "metric": "〔数据〕", "percent": null, "metric_note": "", "chips": ["〔模块〕", "〔模块〕"] },
+      { "title": "〔待填〕受益方五", "image": "assets/thumb_phone.jpg", "focus": [0.7, 0.5],
+        "what": "〔待填〕与现状相比改善了什么。", "points": ["〔待填〕依据一", "〔待填〕依据二"],
+        "metric_label": "〔指标名〕", "metric": "〔数据〕", "percent": null, "metric_note": "", "chips": ["〔模块〕", "〔模块〕"] }
     ],
     "closing_label": "BOTTOM LINE",
     "closing": "〔待填〕一句话收尾：Relink 让谁、在什么事情上、变得怎样。"
