@@ -160,7 +160,7 @@ class Doc(BaseDocTemplate):
         BaseDocTemplate.__init__(
             self, path, pagesize=A4, leftMargin=LM, rightMargin=RM,
             topMargin=TM, bottomMargin=BM,
-            title="FIN3004 公司金融复习笔记 - 考试框架与 WACC 完整解题",
+            title="FIN3004 公司金融复习笔记 - 考试框架与三大主题完整解题",
             author="FIN3004 复习资料整理",
             subject="公司金融期末复习：topic 优先级、WACC 完整计算")
         fr = Frame(LM, BM, FRAME_W, PAGE_H - TM - BM, id="n",
@@ -186,16 +186,17 @@ A = story.append
 A(Spacer(1, 4))
 A(P("FIN3004 公司金融", "title"))
 A(Spacer(1, 2))
-A(P("期末复习笔记 · 考试框架与 WACC 完整解题", "sub"))
+A(P("期末复习笔记 · 考试框架与 WACC / MM / Leasing 完整解题", "sub"))
 A(Spacer(1, 9))
 
 meta = [
     ["资料范围", "Lecture 2–11。未提供 Lecture 1、历年试卷及官方考试权重，因此下列优先级依据"
                  "知识关联度、计算复杂度与课件 Revision Checkpoints 制定，<b>不代表官方分值分布</b>。"],
-    ["文档结构", "第一部分：主要 topic、优先级与复习顺序。第二部分：WACC 结构化复习笔记，"
-                 "含完整步骤解题、课程例题复算、常见错误与速查题。"],
+    ["文档结构", "第一部分：topic 优先级与复习顺序。第二至四部分：WACC、MM 资本结构、Leasing "
+                 "三章结构化复习笔记，每章均含公式、标准答题流程、课程例题逐步复算、常见错误与速查题。"],
     ["解题风格", "所有计算题均给出「公式 → 代入 → 中间结果 → 结论」，可直接照抄为答题格式。"],
-    ["核对说明", "课程例题（International Paper、发行成本）已独立复算，数字与课件一致。"],
+    ["核对说明", "全部课程例题（International Paper、Dividend Airlines、ClumZee 租赁与税率套利）"
+                 "均已独立复算，数字与课件逐项一致。"],
 ]
 t = Table([[Paragraph(a, st("mk", fontSize=8.2, leading=12.4, textColor=ACCENT)),
             Paragraph(b, st("mv", fontSize=8.2, leading=12.4))] for a, b in meta],
@@ -216,6 +217,21 @@ A(callout([P(
 A(Spacer(1, 10))
 
 # ============================================================== 第一部分
+A(PageBreak())
+A(band("目录 Contents"))
+A(Spacer(1, 6))
+A(dtable(["部分", "主题", "内容", "对应 Lecture"], [
+    ["一", "考试复习框架", "11 个模块的优先级、复习顺序、时间分配建议", "L2–L11"],
+    ["二", "WACC 加权平均资本成本", "公式、CAPM/DDM、答题流程、International Paper 例题、发行成本",
+     "L2"],
+    ["三", "MM 资本结构与命题", "无税/有税命题、Homemade Leverage、Dividend Airlines 例题", "L4"],
+    ["四", "Leasing 租赁决策", "NAL、租赁 vs 购买、Breakeven 租金、税率套利", "L7"],
+], [12 * mm, 40 * mm, FRAME_W - 12 * mm - 40 * mm - 20 * mm, 20 * mm]))
+A(Spacer(1, 7))
+A(callout([P("<b>尚未覆盖的 P0 模块：</b>Financial Distress &amp; 最优资本结构（L5，含 Z-Score）、"
+              "并购估值（L8）。这两章可沿用同样的「公式 → 步骤 → 例题 → 常见错误」结构继续补充。",
+              "small")], ACCENT_L, ACCENT, pad=7))
+A(PageBreak())
 A(band("一、FIN3004 公司金融考试复习框架"))
 A(Spacer(1, 5))
 A(P("优先级说明：<b>P0</b> 必须能独立完成计算并解释财务含义；<b>P1</b> 掌握核心公式、概念对比"
@@ -287,7 +303,7 @@ A(callout([P(
 
 # ============================================================== 第二部分
 A(PageBreak())
-A(band("二、WACC Structured Review Note"))
+A(band("二、WACC 加权平均资本成本（L2）完整复习"))
 A(Spacer(1, 5))
 
 A(KeepTogether([
@@ -639,6 +655,499 @@ A(Spacer(1, 4))
 A(callout([P("“Market-value weights, after-tax debt, and project-specific risk.”", "ans"),
            Spacer(1, 3),
            P("市场价值权重 · 税后债务成本 · 项目特定风险 —— 这三句概括了 WACC 的全部得分点。",
+             "small")], GREEN_L, GREEN, pad=8))
+
+# ============================================================== 三、MM 资本结构
+A(PageBreak())
+A(band("三、MM Capital Structure（L4）完整复习"))
+A(Spacer(1, 5))
+
+A(KeepTogether([
+    P("1. Topic Title", "h2"),
+    Spacer(1, 3),
+    P("<b>资本结构与 MM 命题（Capital Structure &amp; MM Propositions）</b>", "qtext"),
+    Spacer(1, 2),
+    P("关联考点：财务杠杆对 EPS/ROE 的影响、Homemade Leverage、WACC、Interest Tax Shield、"
+      "杠杆企业价值。主要来源：Lecture 4，与 WACC 及 L5 财务困境直接衔接。", "small"),
+    Spacer(1, 7),
+    P("2. Core Idea", "h2"),
+    Spacer(1, 3),
+    P("企业的价值等于其债务与股权的市场价值之和（V = B + S）。资本结构决策就是选择负债权益比率。"
+      "MM 命题要回答的是：<b>改变这个比率，会不会改变企业价值？</b>", "body"),
+    Spacer(1, 4),
+]))
+A(callout([P("无税世界中：<b>切割方式不改变饼的大小</b> —— 资本结构无关。<br/>"
+             "有税世界中：<b>利息税盾让饼变大</b> —— 负债越多，企业价值越高（直至引入困境成本）。",
+             "ans")], ACCENT_L, ACCENT, pad=8))
+A(Spacer(1, 8))
+
+A(P("3. Key Definitions", "h2"))
+A(Spacer(1, 4))
+A(dtable(["概念", "考试定义与注意点"], [
+    ["Leverage（财务杠杆）",
+     "用固定成本的债务替代股权融资。放大 EPS/ROE 的波动，但不改变经营风险本身。"],
+    ["Homemade Leverage",
+     "投资者个人借入或贷出，自行复制或消除企业杠杆。这是 MM I 的核心论证。"],
+    ["R<sub>0</sub>（无杠杆资本成本）",
+     "企业全股权融资时的资本成本；等于资产required return。在无税时 R<sub>WACC</sub> 恒等于 R<sub>0</sub>。"],
+    ["R<sub>S</sub>（杠杆股权成本）",
+     "有负债后股东要求的回报；随 B/S 上升，因为股东承担了额外的财务风险。"],
+    ["Interest Tax Shield（利息税盾）",
+     "利息可税前扣除，节省 T<sub>C</sub> × 利息。永续债务下的现值为 T<sub>C</sub>B。"],
+    ["V<sub>U</sub> / V<sub>L</sub>",
+     "无杠杆／有杠杆企业价值。无税：V<sub>L</sub> = V<sub>U</sub>；有税：V<sub>L</sub> = V<sub>U</sub> + T<sub>C</sub>B。"],
+    ["M&amp;M 的假设",
+     "完美资本市场：无税、无交易成本、无破产成本、信息对称、个人与公司借款利率相同。"],
+], [42 * mm, FRAME_W - 42 * mm]))
+A(Spacer(1, 9))
+
+A(PageBreak())
+A(P("4. Essential Formulas", "h2"))
+A(Spacer(1, 4))
+A(P("4.1 企业价值恒等式（两种口径）", "stept"))
+A(Spacer(1, 3))
+A(formula_box(["账面/市场恒等式：V = B + S",
+               "无杠杆价值：   V_U = EBIT × (1 − T_C) / R_0",
+               "有杠杆价值：   V_L = V_U + T_C · B"]))
+A(Spacer(1, 6))
+
+A(P("4.2 MM Proposition I", "stept"))
+A(Spacer(1, 3))
+A(dtable(["", "无税", "有公司税"], [
+    ["命题 I", "<b>V<sub>L</sub> = V<sub>U</sub></b>", "<b>V<sub>L</sub> = V<sub>U</sub> + T<sub>C</sub>B</b>"],
+    ["含义", "资本结构无关；价值由资产现金流决定",
+     "负债增加企业价值，因为利息税盾"],
+    ["论证", "Homemade leverage 可复制或消除杠杆", "税盾是真实的现金流入（政府补贴）"],
+], [22 * mm, (FRAME_W - 22 * mm) / 2, (FRAME_W - 22 * mm) / 2]))
+A(Spacer(1, 6))
+
+A(P("4.3 MM Proposition II", "stept"))
+A(Spacer(1, 3))
+A(P("无税：", "small"))
+A(Spacer(1, 2))
+A(formula_box(["R_S = R_0 + (B/S_L) · (R_0 − R_B)"]))
+A(Spacer(1, 4))
+A(P("有公司税：", "small"))
+A(Spacer(1, 2))
+A(formula_box(["R_S = R_0 + (B/S_L) · (1 − T_C) · (R_0 − R_B)"]))
+A(Spacer(1, 4))
+A(P("R<sub>B</sub> 债务成本；R<sub>S</sub> 杠杆股权成本；R<sub>0</sub> 无杠杆资本成本；"
+    "B 债务价值；S<sub>L</sub> 杠杆股权价值。<b>注意权重用的是 S<sub>L</sub>（杠杆后的股权价值），"
+    "不是原始的 S。</b>", "small"))
+A(Spacer(1, 4))
+A(callout([P("<b>为什么 R<sub>S</sub> 会随负债上升？</b>股东承担了额外的财务风险，需要更高回报补偿。"
+              "但在有税情形下，<b>部分风险上升被税盾抵消</b>，所以斜率为 (1 − T<sub>C</sub>)，比无税时平缓。",
+              "small")], WARN_L, WARN, pad=6))
+A(Spacer(1, 6))
+
+A(P("4.4 杠杆下的 WACC", "stept"))
+A(Spacer(1, 3))
+A(formula_box(["R_WACC = (S_L/V_L) · R_S + (B/V_L) · R_B(1 − T_C)"]))
+A(Spacer(1, 4))
+A(P("<b>关键结论：</b>无税时 R<sub>WACC</sub> 恒等于 R<sub>0</sub>，不随杠杆变化；有税时 "
+    "R<sub>WACC</sub> 随 B/V 上升而<b>下降</b>，这正是 V<sub>L</sub> 上升的另一个视角。"
+    "验算方法：R<sub>WACC</sub> = EBIT(1 − T<sub>C</sub>)/V<sub>L</sub>。", "small"))
+A(Spacer(1, 4))
+A(formula_box(["EPS = (EBIT − 利息) / 股数        ROE = 净利润 / 股权价值"]))
+A(Spacer(1, 9))
+
+A(PageBreak())
+A(P("5. Exam Solution Steps", "h2"))
+A(Spacer(1, 4))
+A(step_block([
+    ("Step 1：判断有没有税",
+     ["题目出现 tax rate → 用有税版本（V_L = V_U + T_C B）",
+      "题目说 perfect capital markets / no taxes → 用无税版本（V_L = V_U）"],
+     "这一步决定后面所有公式，先判断再动笔。"),
+    ("Step 2：算无杠杆价值与股价",
+     ["V_U = EBIT × (1 − T_C) / R_0        （无税时 V_U = EBIT / R_0）",
+      "P_0 = V_U / 原有股数"]),
+    ("Step 3：算杠杆后的企业价值与股权价值",
+     ["V_L = V_U  （无税）   或   V_L = V_U + T_C·B  （有税）",
+      "S_L = V_L − B        ← 极易漏掉这一步"]),
+    ("Step 4：回购股数与回购后股价",
+     ["回购股数 = B / P_0",
+      "剩余股数 = 原股数 − 回购股数",
+      "P = S_L / 剩余股数"]),
+    ("Step 5：各状态下的 EPS",
+     ["利息 = B × R_B",
+      "EPS = (EBIT − 利息) / 剩余股数"]),
+    ("Step 6：算杠杆股权成本",
+     ["R_S = R_0 + (B/S_L)(1 − T_C)(R_0 − R_B)"],
+     "权重用 S_L，不要用原始的 S。"),
+    ("Step 7：写财务解释",
+     ["无税：杠杆只改变 EPS 的分配与波动，不改变企业价值。",
+      "有税：杠杆通过税盾提升 V_L、降低 WACC。"]),
+], FRAME_W - 16))
+A(Spacer(1, 8))
+
+A(CondPageBreak(260))
+A(P("6. 课程例题 1：Table 16.5（无税）", "stept"))
+A(Spacer(1, 4))
+A(P("<b>已知：</b>无杠杆企业预期税后收益 $1,200，企业价值 $8,000；杠杆企业股权价值 $4,000，"
+    "债务 B = $4,000，R<sub>B</sub> = 10%；杠杆企业税后收益 $800。", "small"))
+A(Spacer(1, 5))
+A(step_block([
+    ("Step 1：用两种方法求无杠杆资本成本",
+     ["R_0 = 税后收益 / V_U = $1,200 / $8,000 = 15%"]),
+    ("Step 2：用两种方法求杠杆股权成本",
+     ["方法一（直接算）：R_S = $800 / $4,000 = 20%",
+      "方法二（MM II）：R_S = 0.15 + (4,000/4,000) × (0.15 − 0.10)",
+      "                     = 0.15 + 0.05 = 20%  ✓"]),
+    ("Step 3：验证 MM I",
+     ["V_L = B + S_L = $4,000 + $4,000 = $8,000 = V_U  ✓"]),
+    ("Step 4：验证 WACC 不变",
+     ["R_WACC = (4,000/8,000)(20%) + (4,000/8,000)(10%)",
+      "       = 10% + 5% = 15% = R_0  ✓"]),
+], FRAME_W - 16))
+A(Spacer(1, 4))
+A(callout([P("<b>结论：</b>杠杆让 R<sub>S</sub> 从 15% 升到 20%，但 R<sub>WACC</sub> 仍是 15% —— "
+              "风险上升与回报上升恰好抵消，企业价值不变。", "small")], ACCENT_L, ACCENT, pad=6))
+A(Spacer(1, 8))
+
+A(CondPageBreak(300))
+A(P("7. 课程例题 2：Divided Airlines（有税，Example 16.4）", "stept"))
+A(Spacer(1, 4))
+A(P("<b>已知：</b>EBIT = 153.85（永续）；T<sub>C</sub> = 0.35；计划发行债务 B = 200 并回购股票；"
+    "R<sub>B</sub> = 0.10；R<sub>0</sub> = 0.20。", "small"))
+A(Spacer(1, 5))
+A(step_block([
+    ("Step 1：税后收益与无杠杆价值",
+     ["EAT = EBIT × (1 − T_C) = 153.85 × 0.65 = 100",
+      "V_U = 100 / 0.20 = 500"]),
+    ("Step 2：税盾与杠杆企业价值",
+     ["税盾现值 = T_C × B = 0.35 × 200 = 70",
+      "V_L = V_U + T_C·B = 500 + 70 = 570"]),
+    ("Step 3：杠杆股权价值",
+     ["S_L = V_L − B = 570 − 200 = 370"]),
+    ("Step 4：杠杆股权成本（MM II 有税版）",
+     ["R_S = 0.20 + (200/370) × (1 − 0.35) × (0.20 − 0.10)",
+      "    = 0.20 + 0.5405 × 0.65 × 0.10",
+      "    = 0.20 + 0.0351 = 23.51%"],
+     "R_S 高于 R_0 = 20%，差额即财务风险补偿。"),
+    ("Step 5：WACC 验算（两种方法应相等）",
+     ["方法一：R_WACC = (370/570)(23.51%) + (200/570)(10%)(1 − 0.35)",
+      "                = 15.26% + 2.28% = 17.54%",
+      "方法二：R_WACC = EBIT(1 − T_C)/V_L = 100/570 = 17.54%  ✓",
+      "方法三：R_WACC = R_0(1 − T_C·B/V_L) = 0.20 × (1 − 0.35×200/570) = 17.54%  ✓"],
+     "WACC 从 20% 降到 17.54%，正是 V_L 从 500 升到 570 的原因。"),
+], FRAME_W - 16))
+A(Spacer(1, 4))
+A(callout([P("<b>答案：</b>V<sub>L</sub> = <b>570</b>，S<sub>L</sub> = <b>370</b>，"
+              "R<sub>S</sub> = <b>23.51%</b>，R<sub>WACC</sub> = <b>17.54%</b>。", "ans")],
+          ACCENT_L, ACCENT, pad=7))
+A(Spacer(1, 9))
+
+A(PageBreak())
+A(P("8. Common Mistakes", "h2"))
+A(Spacer(1, 4))
+A(dtable(["常见错误", "正确处理"], [
+    ["MM II 的权重用原始 S 而非 S<sub>L</sub>",
+     "必须用杠杆后的 S<sub>L</sub> = V<sub>L</sub> − B；用 V<sub>U</sub> 会低估 R<sub>S</sub>"],
+    ["无税版本里加进 T<sub>C</sub>B", "先判断题目有没有税；perfect capital markets 就是无税"],
+    ["算完 V<sub>L</sub> 就停手", "题目问的是股权价值时还要 S<sub>L</sub> = V<sub>L</sub> − B"],
+    ["税盾写成 T<sub>C</sub> × 利息", "永续债务的税盾现值是 T<sub>C</sub>B（对债务<b>本金</b>，不是利息）"],
+    ["认为杠杆一定提升企业价值", "无税时 V<sub>L</sub> = V<sub>U</sub>；有税但忽略困境成本才会一直上升"],
+    ["把 EPS 上升当作价值创造", "回购提升 EPS 只因为分母变小，不代表创造价值"],
+    ["Homemade leverage 方向搞反",
+     "要复制杠杆：<b>借钱</b>买无杠杆股票；要消除杠杆：<b>卖出</b>部分股票并投资于债券"],
+    ["混淆 R<sub>0</sub> 与 R<sub>WACC</sub>",
+     "无税时两者相等；有税时 R<sub>WACC</sub> 随杠杆<b>下降</b>，R<sub>S</sub> 上升"],
+], [62 * mm, FRAME_W - 62 * mm]))
+A(Spacer(1, 9))
+
+A(P("9. Quick Check", "h2"))
+A(Spacer(1, 3))
+A(P("先独立作答，再核对要点。", "small"))
+A(Spacer(1, 4))
+MMQC = [
+    ("无税条件下企业借入更多债务，WACC 会怎样变化？",
+     "不变。R<sub>S</sub> 上升的幅度恰好抵消权重向低成本的债务转移，R<sub>WACC</sub> 恒等于 R<sub>0</sub>。"),
+    ("企业 B = 300，S<sub>L</sub> = 700，R<sub>0</sub> = 12%，R<sub>B</sub> = 6%，T<sub>C</sub> = 30%。"
+     "求 R<sub>S</sub>。",
+     "R<sub>S</sub> = 0.12 + (300/700)(1 − 0.30)(0.12 − 0.06) = 0.12 + 0.018 = <b>13.8%</b>。"),
+    ("某全股权企业价值 1,000，税率 25%，发行 400 债务。新企业价值？",
+     "V<sub>L</sub> = 1,000 + 0.25 × 400 = <b>1,100</b>；股权价值 = 1,100 − 400 = <b>700</b>。"),
+    ("为什么 MM I 在现实中不完全成立？",
+     "因为存在税、破产与财务困境成本、代理成本、信息不对称 —— 这些进入 L5 的 Trade-off、"
+     "Signaling、Pecking Order 理论。"),
+    ("Homemade leverage 如何支持 MM I？",
+     "投资者可以用个人借款复制企业杠杆，若企业因加杠杆而增值，就会出现套利，"
+     "直到 V<sub>L</sub> = V<sub>U</sub>。"),
+]
+for i, (q, a) in enumerate(MMQC, 1):
+    A(CondPageBreak(80))
+    A(vstack([
+        [Paragraph(f"<b>Q{i}.</b> {q}", S["qtext"])],
+        [Spacer(1, 3)],
+        [callout([Paragraph("<b>答：</b>" + a, S["ans"])], ACCENT_L, ACCENT, pad=6)],
+    ]))
+    A(Spacer(1, 6))
+
+A(Spacer(1, 4))
+A(P("10. One-Sentence Exam Keyword", "h2"))
+A(Spacer(1, 4))
+A(callout([P("“VL = VU + TcB, and Rs rises with B/S because equity bears the financial risk.”",
+             "ans"),
+           Spacer(1, 3),
+           P("有税才有税盾 · V<sub>L</sub> 减去 B 才是股权 · MM II 权重用 S<sub>L</sub> —— "
+             "这三句是 MM 题的得分点。", "small")], GREEN_L, GREEN, pad=8))
+
+# ============================================================== 四、Leasing
+A(PageBreak())
+A(band("四、Leasing 租赁决策（L7）完整复习"))
+A(Spacer(1, 5))
+
+A(KeepTogether([
+    P("1. Topic Title", "h2"),
+    Spacer(1, 3),
+    P("<b>租赁决策（Lease versus Buy / Net Advantage to Leasing, NAL）</b>", "qtext"),
+    Spacer(1, 2),
+    P("关联考点：增量现金流、折旧税盾、税后债务折现率、税率套利、Breakeven Lease Payment。"
+      "主要来源：Lecture 7。", "small"),
+    Spacer(1, 7),
+    P("2. Core Idea", "h2"),
+    Spacer(1, 3),
+    P("租赁不是「融资」问题，而是<b>「买还是不买」</b>的增量决策。租赁相对于购买，只改变三件事：", "body"),
+    Spacer(1, 3),
+]))
+for txt in ["<b>省下</b>了买设备的钱（t = 0 的现金流入，即设备成本）；",
+            "<b>付出</b>税后租赁付款（每年的现金流出）；",
+            "<b>失去</b>折旧税盾（因为不再拥有设备，不能计提折旧）。"]:
+    A(Paragraph(txt, S["body"], bulletText="•"))
+A(Spacer(1, 4))
+A(callout([P("NAL = 设备成本 − 税后租赁付款现值 − 折旧税盾现值。<br/>"
+             "<b>NAL &gt; 0 → 租；NAL &lt; 0 → 买。</b>", "ans")], ACCENT_L, ACCENT, pad=8))
+A(Spacer(1, 8))
+
+A(P("3. Key Definitions", "h2"))
+A(Spacer(1, 4))
+A(dtable(["概念", "考试定义与注意点"], [
+    ["Operating Lease（经营租赁）",
+     "租期远短于资产经济寿命，出租方承担维护与残值风险；<b>不上资产负债表</b>。"],
+    ["Capital Lease（融资租赁）",
+     "实质是分期购买；租赁付款现值计入资产与负债（<b>上表</b>）。判定条件见下方。"],
+    ["Sale and Lease-Back", "卖掉自有资产再租回，同时获得现金与使用权。"],
+    ["Leveraged Lease", "三方结构：承租人、出租人、贷款人；贷款人通常为无追索权贷款。"],
+    ["NAL（Net Advantage to Leasing）",
+     "租赁相对于购买的净现值。<b>NAL &gt; 0 才租</b>，等价于租赁 NPV 为正。"],
+    ["After-tax Lease Payment", "L × (1 − T<sub>C</sub>)；租赁付款可税前扣除。"],
+    ["Lost Depreciation Tax Shield",
+     "租则不能折旧，损失 (D × T<sub>C</sub>)；D = 设备成本 / 折旧年限。"],
+    ["Discount Rate for NAL",
+     "<b>R<sub>B</sub>(1 − T<sub>C</sub>)</b>，即税后担保债务利率 —— 不是 WACC。"],
+], [45 * mm, FRAME_W - 45 * mm]))
+A(Spacer(1, 6))
+A(P("<b>融资租赁判定（满足任一即视为 Capital Lease）：</b>① 租赁付款现值 ≥ 资产公允价值的 90%；"
+    "② 租期届满所有权转移给承租人；③ 租期 ≥ 资产经济寿命的 75%；④ 承租人可以廉价购买。", "small"))
+A(Spacer(1, 9))
+
+A(PageBreak())
+A(P("4. Essential Formulas", "h2"))
+A(Spacer(1, 4))
+A(P("4.1 折现率与各项现金流", "stept"))
+A(Spacer(1, 3))
+A(formula_box(["折现率：        r = R_B × (1 − T_C)",
+               "税后租赁付款：  L × (1 − T_C)",
+               "年折旧：        D = 设备成本 / 折旧年限",
+               "折旧税盾：      D × T_C",
+               "PVIFA(r, n) = [1 − (1 + r)^(−n)] / r"]))
+A(Spacer(1, 6))
+
+A(P("4.2 租赁 NPV（NAL）", "stept"))
+A(Spacer(1, 3))
+A(formula_box(["NAL = C_0 − (L(1 − T_C) + D·T_C) × PVIFA(r, n)",
+               "",
+               "其中 C_0 = 设备成本（省下的购置支出）"]))
+A(Spacer(1, 4))
+A(callout([P("<b>若租赁付款在期初支付（annuity due）：</b>只有<b>租赁付款</b>那一项乘 (1 + r)，"
+              "折旧税盾<b>仍为普通年金</b>（税盾是年末产生的）。<br/>"
+              "NAL = C<sub>0</sub> − [L(1 − T<sub>C</sub>)(1 + r) + D·T<sub>C</sub>] × PVIFA(r, n)",
+              "small")], WARN_L, WARN, pad=7))
+A(Spacer(1, 6))
+
+A(P("4.3 Breakeven Lease Payment（双方无差异的租金）", "stept"))
+A(Spacer(1, 3))
+A(P("令 NAL = 0（出租方 NPV = 0），解出 L：", "small"))
+A(Spacer(1, 2))
+A(formula_box(["C_0 / PVIFA(r, n) = L(1 − T_C) + D·T_C",
+               "⇒  L = [C_0 / PVIFA(r, n) − D·T_C] / (1 − T_C)"]))
+A(Spacer(1, 6))
+
+A(P("4.4 税率套利（Tax Arbitrage）", "body"))
+A(Spacer(1, 3))
+A(P("当<b>出租方税率高于承租方</b>时，折旧税盾在出租方手中更值钱。出租方可以让利（降低 L），"
+    "使<b>双方同时获得正 NPV</b> —— 这是租赁存在的核心理由之一。注意双方折现率不同："
+    "各自使用自己的 R<sub>B</sub>(1 − T<sub>C</sub>)。", "small"))
+A(Spacer(1, 8))
+
+A(P("5. Exam Solution Steps", "h2"))
+A(Spacer(1, 4))
+A(step_block([
+    ("Step 1：算税后折现率",
+     ["r = R_B × (1 − T_C)"], "这一步最容易错：很多人直接用 WACC 或税前利率。"),
+    ("Step 2：算年折旧与折旧税盾",
+     ["D = 设备成本 / 年限        D × T_C = 每年失去的税盾"]),
+    ("Step 3：算税后租赁付款",
+     ["L × (1 − T_C)"]),
+    ("Step 4：查 PVIFA 并折现",
+     ["PVIFA(r, n) = [1 − (1+r)^(−n)] / r"]),
+    ("Step 5：算 NAL 并决策",
+     ["NAL = C_0 − (税后租赁 + 税盾) × PVIFA",
+      "NAL > 0 → 租；NAL < 0 → 买"]),
+    ("Step 6：若为期初付款，只调整租赁项",
+     ["租赁项 × (1 + r)，税盾不变"]),
+    ("Step 7：写财务解释",
+     ["租赁的价值来自税盾归属与残值风险转移，而非「省了钱」"]),
+], FRAME_W - 16))
+A(Spacer(1, 9))
+
+A(PageBreak())
+A(P("6. 课程例题 1：ClumZee Movers（基础情形）", "stept"))
+A(Spacer(1, 4))
+A(P("<b>已知：</b>卡车成本 $25,000，可使用 5 年，直线折旧至 0；年租赁付款 L = $6,250；"
+    "承租方与出租方税率均为 34%；税前担保债务利率 7.57575%。", "small"))
+A(Spacer(1, 5))
+A(step_block([
+    ("Step 1：税后折现率",
+     ["r = 7.57575% × (1 − 0.34) = 5.00%"]),
+    ("Step 2：年折旧与税盾",
+     ["D = 25,000 / 5 = 5,000",
+      "税盾 = 5,000 × 0.34 = 1,700"]),
+    ("Step 3：税后租赁付款",
+     ["6,250 × (1 − 0.34) = 4,125"]),
+    ("Step 4：PVIFA(5%, 5)",
+     ["PVIFA = [1 − (1.05)^(−5)] / 0.05 = 4.3295"]),
+    ("Step 5：承租方 NAL",
+     ["合并年成本 = 4,125 + 1,700 = 5,825",
+      "NAL = 25,000 − 5,825 × 4.3295",
+      "    = 25,000 − 25,219.20",
+      "    = −219.20  →  买"]),
+    ("Step 6：出租方 NPV（符号相反）",
+     ["NPV = −25,000 + 5,825 × 4.3295 = +219.20"],
+     "一方为正、另一方为负，总额为零 —— 没有税差时租赁不创造价值。"),
+], FRAME_W - 16))
+A(Spacer(1, 4))
+A(callout([P("<b>答案：</b>NAL = <b>−$219.20</b> → 承租方应<b>购买</b>。"
+              "（出租方 NPV = +$219.20）", "ans")], ACCENT_L, ACCENT, pad=7))
+A(Spacer(1, 8))
+
+A(CondPageBreak(240))
+A(P("7. 课程例题 2：Breakeven Lease Payment", "stept"))
+A(Spacer(1, 4))
+A(P("求使双方「同样满意」（NPV = 0）的租金 L。", "small"))
+A(Spacer(1, 5))
+A(step_block([
+    ("Step 1：设出租方 NPV = 0",
+     ["−25,000 + (1,700 + 0.66L) × 4.3295 = 0"]),
+    ("Step 2：解出年金金额",
+     ["1,700 + 0.66L = 25,000 / 4.3295 = 5,774.37"]),
+    ("Step 3：解出 L",
+     ["0.66L = 5,774.37 − 1,700 = 4,074.37",
+      "L = 4,074.37 / 0.66 = 6,173.29"]),
+], FRAME_W - 16))
+A(Spacer(1, 4))
+A(callout([P("<b>答案：</b>L = <b>$6,173.29</b>。低于此数承租方获益、出租方受损；"
+              "高于此数则相反。双方税率相同时，NAL 之和恒为零。", "ans")], ACCENT_L, ACCENT, pad=7))
+A(Spacer(1, 8))
+
+A(CondPageBreak(280))
+A(P("8. 课程例题 3：税率套利（Tax Arbitrage）", "stept"))
+A(Spacer(1, 4))
+A(P("<b>已知：</b>承租方税率 15%，出租方税率 34%；出租方将租金降至 $6,180。"
+    "问双方能否同时获得正 NPV？", "small"))
+A(Spacer(1, 5))
+A(step_block([
+    ("Step 1：承租方（税率 15%）的折现率与现金流",
+     ["r = 7.57575% × (1 − 0.15) = 6.44%",
+      "失去的税盾 = 5,000 × 0.15 = 750",
+      "税后租赁付款 = 6,180 × 0.85 = 5,253",
+      "年成本合计 = 750 + 5,253 = 6,003"]),
+    ("Step 2：承租方 NAL",
+     ["PVIFA(6.44%, 5) = 4.1625",
+      "NAL = 25,000 − 6,003 × 4.1625",
+      "    = 25,000 − 24,987.42 = +12.59  →  租"]),
+    ("Step 3：出租方（税率 34%）的现金流",
+     ["税盾 = 5,000 × 0.34 = 1,700",
+      "税后租金收入 = 6,180 × 0.66 = 4,078.80",
+      "年现金流入 = 1,700 + 4,078.80 = 5,778.80"]),
+    ("Step 4：出租方 NPV",
+     ["PVIFA(5%, 5) = 4.3295",
+      "NPV = −25,000 + 5,778.80 × 4.3295",
+      "    = −25,000 + 25,019.18 = +19.18  →  租出"]),
+    ("Step 5：结论",
+     ["承租方 +12.59，出租方 +19.18，两者之和 = 31.77 > 0"],
+     "税差创造了真实的价值，由双方分享。这就是「租赁存在的原因」中最重要的一条。"),
+], FRAME_W - 16))
+A(Spacer(1, 4))
+A(callout([P("<b>答案：</b>能。承租方 NAL = <b>+$12.59</b>，出租方 NPV = <b>+$19.18</b>，"
+              "双方同时获益，价值来源是高税率一方更珍惜折旧税盾。", "ans")],
+          ACCENT_L, ACCENT, pad=7))
+A(Spacer(1, 9))
+
+A(PageBreak())
+A(P("9. 租赁的其他考虑因素（论述题要点）", "h2"))
+A(Spacer(1, 4))
+A(dtable(["因素", "说明"], [
+    ["维护与保险", "经营租赁常把维护、保险成本转移给出租方，降低承租方的运营风险。"],
+    ["交易成本", "购买并融资涉及谈判、法律与发行成本；租赁可能更低。"],
+    ["残值风险", "出租方承担残值不确定性，承租方无需预测二手价格。"],
+    ["技术过时", "设备更新快时，租赁提供灵活退出的可能。"],
+    ["表外融资", "经营租赁不上资产负债表，可改善杠杆比率（但会计准则已趋严）。"],
+    ["税务安排", "税率差异使双方都能受益，是最重要的经济动因。"],
+    ["灵活性", "取消条款、续约选择权、升级条款。"],
+], [30 * mm, FRAME_W - 30 * mm]))
+A(Spacer(1, 9))
+
+A(P("10. Common Mistakes", "h2"))
+A(Spacer(1, 4))
+A(dtable(["常见错误", "正确处理"], [
+    ["用 WACC 或税前利率折现", "必须用 R<sub>B</sub>(1 − T<sub>C</sub>)（税后担保债务利率）"],
+    ["忘记折旧税盾是「损失」", "租则不折旧，税盾是<b>失去</b>的利益，应作为成本"],
+    ["期初付款时把税盾也乘 (1 + r)", "只有租赁付款乘 (1 + r)；税盾仍是普通年金"],
+    ["NAL 符号判断反了", "NAL &gt; 0 → 租；NAL &lt; 0 → 买（与 NPV 规则一致）"],
+    ["税率套利时双方用同一折现率", "各自用 R<sub>B</sub>(1 − 各自税率)"],
+    ["把租赁付款总额当成成本", "要用<b>税后</b>租赁付款 L(1 − T<sub>C</sub>)"],
+    ["忽略残值", "若残值不可忽略，购买方案需加入税后残值流入"],
+], [62 * mm, FRAME_W - 62 * mm]))
+A(Spacer(1, 9))
+
+A(P("11. Quick Check", "h2"))
+A(Spacer(1, 3))
+A(P("先独立作答，再核对要点。", "small"))
+A(Spacer(1, 4))
+LQC = [
+    ("为什么租赁分析要用税后债务利率，而不是 WACC？",
+     "租赁付款的经济实质是<b>担保债务的本息</b>，风险与担保贷款相同，因此用税后担保债务利率 "
+     "R<sub>B</sub>(1 − T<sub>C</sub>) 折现；用 WACC 会把项目的经营风险错误地混入。"),
+    ("设备成本 100,000，4 年直线折旧，税率 30%，税前借款利率 10%，租金每年 28,000（期末）。"
+     "求 NAL。",
+     "r = 7%；D×T = 25,000×0.30 = 7,500；税后租金 = 19,600；年成本 = 27,100；"
+     "PVIFA(7%,4) = 3.3872；NAL = 100,000 − 27,100×3.3872 = <b>+8,193</b> → 租。"),
+    ("若租金改为年初支付，NAL 会变大还是变小？",
+     "<b>变小</b>。付款提前，现值上升，租赁变贵；只有租赁项乘 (1.07)，税盾不变。"),
+    ("双方税率相同时，出租方与承租方的 NPV 有什么关系？",
+     "互为相反数，之和为零 —— 租赁不创造价值，只是零和分配。"),
+    ("什么情况下租赁能创造真正的价值？",
+     "税率差异（税盾归高税率一方更值钱）、降低交易成本、转移残值与维护风险、"
+     "缓解融资约束与代理问题。"),
+]
+for i, (q, a) in enumerate(LQC, 1):
+    A(CondPageBreak(80))
+    A(vstack([
+        [Paragraph(f"<b>Q{i}.</b> {q}", S["qtext"])],
+        [Spacer(1, 3)],
+        [callout([Paragraph("<b>答：</b>" + a, S["ans"])], ACCENT_L, ACCENT, pad=6)],
+    ]))
+    A(Spacer(1, 6))
+
+A(Spacer(1, 4))
+A(P("12. One-Sentence Exam Keyword", "h2"))
+A(Spacer(1, 4))
+A(callout([P("“Discount at RB(1 − Tc): the lease saves the purchase price but loses the tax shield.”",
+             "ans"),
+           Spacer(1, 3),
+           P("税后债务利率折现 · 省下购置价 · 失去折旧税盾 —— 这三句覆盖 NAL 题的得分点。",
              "small")], GREEN_L, GREEN, pad=8))
 
 Doc("/home/user/claude-code/FIN3004_公司金融复习笔记.pdf").build(story)
