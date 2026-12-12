@@ -160,7 +160,7 @@ class Doc(BaseDocTemplate):
         BaseDocTemplate.__init__(
             self, path, pagesize=A4, leftMargin=LM, rightMargin=RM,
             topMargin=TM, bottomMargin=BM,
-            title="FIN3004 公司金融复习笔记 - 考试框架与三大主题完整解题",
+            title="FIN3004 公司金融复习笔记 - 考试框架与六大主题完整解题",
             author="FIN3004 复习资料整理",
             subject="公司金融期末复习：topic 优先级、WACC 完整计算")
         fr = Frame(LM, BM, FRAME_W, PAGE_H - TM - BM, id="n",
@@ -186,14 +186,15 @@ A = story.append
 A(Spacer(1, 4))
 A(P("FIN3004 公司金融", "title"))
 A(Spacer(1, 2))
-A(P("期末复习笔记 · 考试框架与 WACC / MM / Leasing 完整解题", "sub"))
+A(P("期末复习笔记 · 考试框架与六大主题完整解题", "sub"))
 A(Spacer(1, 9))
 
 meta = [
     ["资料范围", "Lecture 2–11。未提供 Lecture 1、历年试卷及官方考试权重，因此下列优先级依据"
                  "知识关联度、计算复杂度与课件 Revision Checkpoints 制定，<b>不代表官方分值分布</b>。"],
-    ["文档结构", "第一部分：topic 优先级与复习顺序。第二至四部分：WACC、MM 资本结构、Leasing "
-                 "三章结构化复习笔记，每章均含公式、标准答题流程、课程例题逐步复算、常见错误与速查题。"],
+    ["文档结构", "第一部分：topic 优先级与复习顺序。第二至七部分：WACC、MM 资本结构、Leasing、"
+                 "股利政策、财务困境、并购 六章结构化复习笔记，每章均含公式、标准答题流程、"
+                 "课程例题逐步复算、常见错误与速查题。第八部分：考前冲刺速查。"],
     ["解题风格", "所有计算题均给出「公式 → 代入 → 中间结果 → 结论」，可直接照抄为答题格式。"],
     ["核对说明", "全部课程例题（International Paper、Dividend Airlines、ClumZee 租赁与税率套利）"
                  "均已独立复算，数字与课件逐项一致。"],
@@ -226,11 +227,16 @@ A(dtable(["部分", "主题", "内容", "对应 Lecture"], [
      "L2"],
     ["三", "MM 资本结构与命题", "无税/有税命题、Homemade Leverage、Dividend Airlines 例题", "L4"],
     ["四", "Leasing 租赁决策", "NAL、租赁 vs 购买、Breakeven 租金、税率套利", "L7"],
+    ["五", "Dividend Policy 股利政策", "股利日期、Homemade Dividends、回购 vs 派现、股票股利", "L3"],
+    ["六", "Financial Distress", "困境成本、股东自私策略、Z-Score、四大资本结构理论", "L5"],
+    ["七", "M&amp;A 并购", "协同效应、现金/股票收购 NPV、最高报价与换股比例", "L8"],
+    ["八", "Final Revision Priorities", "公式速查卡、三类陷阱、答题模板、时间分配、自查清单", "全部"],
 ], [12 * mm, 40 * mm, FRAME_W - 12 * mm - 40 * mm - 20 * mm, 20 * mm]))
 A(Spacer(1, 7))
-A(callout([P("<b>尚未覆盖的 P0 模块：</b>Financial Distress &amp; 最优资本结构（L5，含 Z-Score）、"
-              "并购估值（L8）。这两章可沿用同样的「公式 → 步骤 → 例题 → 常见错误」结构继续补充。",
-              "small")], ACCENT_L, ACCENT, pad=7))
+A(callout([P("<b>覆盖范围：</b>五个 P0 模块（估值基础、WACC、MM、Leasing、并购）中，"
+              "WACC / MM / Leasing / 并购 / Financial Distress / 股利政策 六章均已完成，"
+              "每章结构统一为「概念 → 公式 → 答题步骤 → 课程例题 → 常见错误 → 速查题」。"
+              "第八章为考前冲刺页，可单独打印使用。", "small")], ACCENT_L, ACCENT, pad=7))
 A(PageBreak())
 A(band("一、FIN3004 公司金融考试复习框架"))
 A(Spacer(1, 5))
@@ -1149,6 +1155,723 @@ A(callout([P("“Discount at RB(1 − Tc): the lease saves the purchase price bu
            Spacer(1, 3),
            P("税后债务利率折现 · 省下购置价 · 失去折旧税盾 —— 这三句覆盖 NAL 题的得分点。",
              "small")], GREEN_L, GREEN, pad=8))
+
+# ============================================================== 五、Dividend Policy
+A(PageBreak())
+A(band("五、Dividend Policy 股利政策（L3）完整复习"))
+A(Spacer(1, 5))
+
+A(KeepTogether([
+    P("1. Topic Title", "h2"),
+    Spacer(1, 3),
+    P("<b>股利政策与股票回购（Dividend Policy &amp; Share Repurchase）</b>", "qtext"),
+    Spacer(1, 2),
+    P("关联考点：股利日期、除息价格、股利无关论、Homemade Dividends、回购 vs 现金股利、"
+      "股票股利与拆股、Clientele 与 Signaling。主要来源：Lecture 3。", "small"),
+    Spacer(1, 7),
+    P("2. Core Idea", "h2"),
+    Spacer(1, 3),
+    P("在完美市场（无税、无交易成本、无信息不对称）中，<b>股利政策不改变股东财富</b>。"
+      "原因很简单：股东可以自己「制造」想要的现金流。", "body"),
+    Spacer(1, 3),
+]))
+A(callout([P("想多拿现金 → <b>卖掉一部分股票</b>（homemade dividend）<br/>"
+             "想少拿现金 → <b>用股利再买入股票</b><br/>"
+             "所以公司分多少，只改变财富的形式，不改变总量。", "ans")], ACCENT_L, ACCENT, pad=8))
+A(Spacer(1, 8))
+
+A(P("3. Key Definitions", "h2"))
+A(Spacer(1, 4))
+A(dtable(["概念", "考试定义与注意点"], [
+    ["Declaration Date（宣告日）",
+     "董事会通过决议授权支付股利的日期 —— 公司自此承担法律义务。"],
+    ["Record Date（登记日）",
+     "公司确定哪些股东在册、可以领取股利的日期。"],
+    ["Ex-Dividend Date（除息日）",
+     "在此日<b>或之后买入</b>的人<b>不</b>获得股利。<b>在除息日或之后卖出的人仍然保留股利。</b>"],
+    ["Payment Date（支付日）",
+     "寄出股利支票的日期。"],
+    ["Homemade Dividend",
+     "股东自行卖出（或买入）股票来调整实际收到的现金，复制任意偏好的股利政策。"],
+    ["Stock Dividend（股票股利）",
+     "以股票代替现金发放；股数增加、每股价格按比例下降，<b>总财富不变</b>。10% 股票股利 → 股数 ×1.1。"],
+    ["Stock Split（拆股）",
+     "本质与股票股利相同，仅以比例表示。2-for-1 拆股 = 100% 股票股利。"],
+    ["Clientele Effect（顾客效应）",
+     "不同投资者偏好不同股利水平；改变政策会更换股东基础，但不必然创造价值。"],
+    ["Signaling（信号）",
+     "股利或回购变化传递管理层对未来现金流的信念；回购通常被视为「股价被低估」的正向信号。"],
+], [45 * mm, FRAME_W - 45 * mm]))
+A(Spacer(1, 9))
+
+A(PageBreak())
+A(P("4. Essential Formulas", "h2"))
+A(Spacer(1, 4))
+A(P("4.1 除息价格与股利的关系", "stept"))
+A(Spacer(1, 3))
+A(formula_box(["完美市场中：  P_ex = P_cum − Div",
+               "Homemade dividend 需卖出股数：  N_sell = (目标现金 − 实收股利) / P_ex"]))
+A(Spacer(1, 4))
+A(P("P<sub>cum</sub> 除息前价格；P<sub>ex</sub> 除息后价格。<b>股价在除息日下跌的幅度恰好等于股利金额。</b>",
+    "small"))
+A(Spacer(1, 6))
+
+A(P("4.2 现金股利 vs 股票回购", "stept"))
+A(Spacer(1, 3))
+A(formula_box(["现金股利：P = (V − 派现额) / 原股数        EPS = NI / 原股数",
+               "股票回购：回购股数 = 派现额 / P_0",
+               "          P = (V − 派现额) / (原股数 − 回购股数)",
+               "          EPS = NI / (原股数 − 回购股数)"],
+              bg=colors.HexColor("#f2f7f8")))
+A(Spacer(1, 4))
+A(callout([P("<b>核心结论：</b>两种方式的<b>股东总财富相同</b>、<b>P/E 相同</b>；差别只在 EPS —— "
+              "回购因分母变小而<b>提高 EPS</b>，但股价不变，所以 P/E 下降。"
+              "<b>EPS 上升不等于创造价值。</b>", "small")], WARN_L, WARN, pad=7))
+A(Spacer(1, 6))
+
+A(P("4.3 股票股利与拆股", "stept"))
+A(Spacer(1, 3))
+A(formula_box(["股票股利 d%：新股价 = 原总市值 / (原股数 × (1 + d))",
+               "拆股 n-for-1：新股价 = 原股价 / n",
+               "投资者财富始终不变：新股价 × 新股数 = 原股价 × 原股数"]))
+A(Spacer(1, 9))
+
+A(P("5. Exam Solution Steps", "h2"))
+A(Spacer(1, 4))
+A(step_block([
+    ("Step 1：确认题目问哪一种政策",
+     ["现金股利 / 回购 / 股票股利 / 拆股 / homemade"]),
+    ("Step 2：算派现总额与每股股利",
+     ["派现总额 = 超额现金（或指定金额）",
+      "DPS = 派现总额 / 股数"]),
+    ("Step 3：算除息后的企业价值与股价",
+     ["股权价值 = 原价值 − 派现总额",
+      "P_ex = 新股权价值 / 股数（回购时用剩余股数）"]),
+    ("Step 4：算 EPS 与 P/E",
+     ["EPS = 净利润 / 相应股数        P/E = P / EPS"]),
+    ("Step 5：算投资者财富（最容易漏）",
+     ["现金股利：财富 = 持股数 × P_ex + 现金股利",
+      "回购：财富 = 持股数 × P（无现金）"]),
+    ("Step 6：homemade 策略",
+     ["先拿公司实际发放的股利，再按 P_ex 卖出补足差额"]),
+    ("Step 7：写财务解释",
+     ["在完美市场中形式无关；差异来自税收、信号、代理成本"]),
+], FRAME_W - 16))
+A(Spacer(1, 9))
+
+A(PageBreak())
+A(P("6. 课程例题 1：Bianchi Inc.（Homemade Dividends）", "stept"))
+A(Spacer(1, 4))
+A(P("<b>已知：</b>Bianchi 股价 $42，即将派发 $2 现金股利。Bob 持有 80 股，但他偏好每股 $3 的股利。",
+    "small"))
+A(Spacer(1, 5))
+A(step_block([
+    ("Step 1：公司实际发放多少",
+     ["股利收入 = 80 × $2 = $160"]),
+    ("Step 2：Bob 想要多少",
+     ["目标现金 = 80 × $3 = $240",
+      "差额 = $240 − $160 = $80"]),
+    ("Step 3：除息价格",
+     ["P_ex = $42 − $2 = $40"]),
+    ("Step 4：卖出股票补足差额",
+     ["卖出股数 = $80 / $40 = 2 股",
+      "剩余持股 = 80 − 2 = 78 股",
+      "股票价值 = 78 × $40 = $3,120"]),
+    ("Step 5：财富核对",
+     ["总财富 = $3,120 + $240 = $3,360",
+      "不做任何操作：80 × $42 = $3,360  ✓"],
+     "自制股利与公司直接发放 $3 股利的财富完全相同 —— 这就是股利无关论。"),
+], FRAME_W - 16))
+A(Spacer(1, 4))
+A(callout([P("<b>答案：</b>卖出 <b>2 股</b>，持股降至 <b>78 股</b>，股票价值 <b>$3,120</b>，"
+              "加现金 <b>$240</b>，总财富 <b>$3,360</b>。", "ans")], ACCENT_L, ACCENT, pad=7))
+A(Spacer(1, 8))
+
+A(CondPageBreak(300))
+A(P("7. 课程例题 2：现金股利 vs 股票回购", "stept"))
+A(Spacer(1, 4))
+A(P("<b>已知：</b>全股权企业，100,000 股，净利润 $49,000；超额现金 $300,000，其他资产 $700,000。"
+    "投资者持有 100 股。", "small"))
+A(Spacer(1, 5))
+A(step_block([
+    ("Step 1：派现前",
+     ["P = $1,000,000 / 100,000 = $10",
+      "EPS = $49,000 / 100,000 = $0.49",
+      "P/E = $10 / $0.49 = 20.4",
+      "投资者财富 = 100 × $10 = $1,000"]),
+    ("Step 2：方案 A —— 每股派现 $3",
+     ["P = $700,000 / 100,000 = $7",
+      "EPS = $49,000 / 100,000 = $0.49（不变）",
+      "P/E = $7 / $0.49 = 14.3",
+      "财富 = 100 × $7 + 100 × $3 = $1,000"]),
+    ("Step 3：方案 B —— 回购",
+     ["回购股数 = $300,000 / $10 = 30,000 股",
+      "剩余股数 = 100,000 − 30,000 = 70,000",
+      "P = $700,000 / 70,000 = $10（不变）",
+      "EPS = $49,000 / 70,000 = $0.70（上升）",
+      "P/E = $10 / $0.70 = 14.3",
+      "财富 = 100 × $10 = $1,000"]),
+    ("Step 4：比较与解释",
+     ["两种方案财富都是 $1,000，P/E 都是 14.3",
+      "回购的 EPS 更高（0.70 vs 0.49），但股价也相应更高，故 P/E 相同"],
+     "EPS 上升纯粹是分母变小的算术效果，不代表企业创造了价值。"),
+], FRAME_W - 16))
+A(Spacer(1, 4))
+A(callout([P("<b>答案：</b>两种方案的股东财富均为 <b>$1,000</b>、P/E 均为 <b>14.3</b>；"
+              "回购使 EPS 从 $0.49 升至 <b>$0.70</b>，但股价维持 $10。", "ans")],
+          ACCENT_L, ACCENT, pad=7))
+A(Spacer(1, 8))
+
+A(CondPageBreak(240))
+A(P("8. 课程例题 3：Peterson Co.（10% 股票股利）", "stept"))
+A(Spacer(1, 4))
+A(P("<b>已知：</b>10,000 股流通在外，股价 $66；宣布 10% 股票股利；投资者持有 100 股。", "small"))
+A(Spacer(1, 5))
+A(step_block([
+    ("Step 1：发放前",
+     ["企业总市值 = 10,000 × $66 = $660,000",
+      "投资者财富 = 100 × $66 = $6,600"]),
+    ("Step 2：发放后股数与股价",
+     ["新股数 = 10,000 × 1.1 = 11,000",
+      "新股价 = $660,000 / 11,000 = $60"]),
+    ("Step 3：投资者持股与财富",
+     ["持股 = 100 × 1.1 = 110 股",
+      "财富 = 110 × $60 = $6,600  ✓"],
+     "股数增加 10%、股价下降 10%，总财富不变。拆股同理。"),
+], FRAME_W - 16))
+A(Spacer(1, 4))
+A(callout([P("<b>答案：</b>股价由 $66 降至 <b>$60</b>，持股由 100 增至 <b>110 股</b>，"
+              "财富仍为 <b>$6,600</b>，<b>不变</b>。", "ans")], ACCENT_L, ACCENT, pad=7))
+A(Spacer(1, 9))
+
+A(PageBreak())
+A(P("9. Common Mistakes", "h2"))
+A(Spacer(1, 4))
+A(dtable(["常见错误", "正确处理"], [
+    ["除息日方向搞反",
+     "在除息日<b>或之后买入</b>者不获股利；在除息日<b>或之后卖出</b>者<b>仍获</b>股利"],
+    ["用 P_cum 而非 P_ex 计算补足股数",
+     "homemade dividend 必须用<b>除息后</b>价格 P<sub>ex</sub> = P − Div"],
+    ["认为回购创造价值因为 EPS 上升",
+     "股价同步上升（或不变），P/E 与财富都不变；EPS 上升只是分母变小"],
+    ["漏掉投资者持有现金",
+     "现金股利方案的财富 = 股票价值 <b>+</b> 收到的现金"],
+    ["股票股利算错股数",
+     "d% 股票股利 → 股数 ×(1 + d)；拆股 n-for-1 → 股数 ×n、股价 ÷n"],
+    ["认为股利政策改变企业价值",
+     "完美市场中无关；现实中通过税收、信号、代理成本影响"],
+    ["混淆登记日与除息日",
+     "记录日期决定名册；除息日决定「谁有权」"],
+], [62 * mm, FRAME_W - 62 * mm]))
+A(Spacer(1, 9))
+
+A(P("10. Quick Check", "h2"))
+A(Spacer(1, 3))
+A(P("先独立作答，再核对要点。", "small"))
+A(Spacer(1, 4))
+DQC = [
+    ("股价 $50，派发 $4 现金股利。除息后股价应为多少？",
+     "P<sub>ex</sub> = 50 − 4 = <b>$46</b>（完美市场）。"),
+    ("投资者持有 200 股，公司每股派 $1，他想要 $1.50。股价 $30、除息后多少股要卖？",
+     "P<sub>ex</sub> = $29；收到 $200，需要 $300，差额 $100；卖出 100/29 = <b>3.45 股</b>。"),
+    ("回购为什么提高 EPS 却不提高股东财富？",
+     "回购使股数减少，EPS 分母变小而上升；但企业价值同时减少同等金额，股价不变，"
+     "因此 P/E 与财富不变。"),
+    ("10% 股票股利与 2-for-1 拆股有何区别？",
+     "经济实质相同（都是按比例增加股数、降低股价、财富不变）；2-for-1 拆股等于 100% 股票股利。"),
+    ("现实中股利政策为什么会影响价值？",
+     "税收差异、信号效应、代理成本（自由现金流）、顾客效应与交易成本。"),
+]
+for i, (q, a) in enumerate(DQC, 1):
+    A(CondPageBreak(80))
+    A(vstack([
+        [Paragraph(f"<b>Q{i}.</b> {q}", S["qtext"])],
+        [Spacer(1, 3)],
+        [callout([Paragraph("<b>答：</b>" + a, S["ans"])], ACCENT_L, ACCENT, pad=6)],
+    ]))
+    A(Spacer(1, 6))
+
+A(Spacer(1, 4))
+A(P("11. One-Sentence Exam Keyword", "h2"))
+A(Spacer(1, 4))
+A(callout([P("“In a perfect market the form of payout is irrelevant: wealth is the same, the P/E is the same.”",
+             "ans"),
+           Spacer(1, 3),
+           P("完美市场形式无关 · 财富与 P/E 相同 · EPS 上升只是分母变小 —— 这三句覆盖股利题得分点。",
+             "small")], GREEN_L, GREEN, pad=8))
+
+# ============================================================== 六、Financial Distress
+A(PageBreak())
+A(band("六、Financial Distress &amp; 最优资本结构（L5）完整复习"))
+A(Spacer(1, 5))
+
+A(KeepTogether([
+    P("1. Topic Title", "h2"),
+    Spacer(1, 3),
+    P("<b>财务困境成本、Z-Score 与资本结构理论（Financial Distress &amp; Optimal Capital Structure）</b>",
+      "qtext"),
+    Spacer(1, 2),
+    P("关联考点：直接／间接破产成本、股东自私策略、Trade-off、Signaling、Agency Cost、"
+      "Pecking Order、Z-Score。主要来源：Lecture 5，紧接 MM 有税命题。", "small"),
+    Spacer(1, 7),
+    P("2. Core Idea", "h2"),
+    Spacer(1, 3),
+    P("MM 有税命题说「负债越多越好」，因为它只看到利息税盾。现实中还必须计入<b>财务困境成本</b>：",
+      "body"),
+    Spacer(1, 3),
+]))
+A(callout([P("V<sub>L</sub> = V<sub>U</sub> + T<sub>C</sub>B <b>− PV(财务困境成本)</b>", "ans"),
+           Spacer(1, 3),
+           P("负债的边际税盾利益递减，困境成本递增；两者相等时为<b>最优资本结构</b>。"
+             "这就是 Trade-off Theory。", "small")], ACCENT_L, ACCENT, pad=8))
+A(Spacer(1, 8))
+
+A(P("3. 财务困境成本的分类", "h2"))
+A(Spacer(1, 4))
+A(dtable(["类别", "内容与例子"], [
+    ["直接成本 (Direct)",
+     "清算或重组的<b>法律与行政费用</b>：律师费、会计师费、法院费用。"],
+    ["间接成本 (Indirect)",
+     "经营能力受损：客户流失、员工离职、供应商收紧账期、融资成本上升。"
+     "<b>通常远大于直接成本。</b>"],
+    ["代理成本 (Agency)",
+     "股东在困境中的自私策略，损害债权人利益（见下）。"],
+], [34 * mm, FRAME_W - 34 * mm]))
+A(Spacer(1, 5))
+A(P("<b>股东三大自私策略（Selfish Strategies）：</b>", "body"))
+A(Spacer(1, 3))
+A(dtable(["策略", "行为", "后果"], [
+    ["① 冒大风险 (Take Risks)",
+     "投资高风险高回报项目，赌赢归股东、赌输归债权人", "债权人预见后要求更高利率，企业价值下降"],
+    ["② 投资不足 (Underinvestment)",
+     "放弃正 NPV 项目，因为收益主要归债权人", "错失增值机会"],
+    ["③ 掏空资产 (Milking the Property)",
+     "高额股利、变卖资产、给股东发额外福利", "资产基础被削弱，债权人受损"],
+], [40 * mm, 55 * mm, FRAME_W - 95 * mm]))
+A(Spacer(1, 9))
+
+A(PageBreak())
+A(P("4. Essential Formulas", "h2"))
+A(Spacer(1, 4))
+A(P("4.1 Altman Z-Score：上市制造业", "stept"))
+A(Spacer(1, 3))
+A(formula_box(["Z = 3.3·(EBIT/TA) + 1.2·(NWC/TA) + 1.0·(Sales/TA)",
+               "      + 0.6·(MV Equity / BV Total Liabilities) + 1.4·(RE/TA)"]))
+A(Spacer(1, 4))
+A(dtable(["Z 值区间", "含义"], [
+    ["Z &lt; 1.81", "<font color='#9b2c2c'><b>高破产概率区（distress zone）</b></font>"],
+    ["1.81 ≤ Z ≤ 2.99", "灰色区域（grey area），需进一步分析"],
+    ["Z &gt; 2.99", "<font color='#1f5c3a'><b>低破产概率区（safe zone）</b></font>"],
+], [38 * mm, FRAME_W - 38 * mm]))
+A(Spacer(1, 5))
+A(P("<b>注意口径：</b>第 4 项是<b>股权的市场价值</b>除以<b>总负债的账面价值</b>，两项口径不同；"
+    "第 5 项用的 retained earnings 是<b>累计</b>留存收益（accumulated RE）。", "small"))
+A(Spacer(1, 6))
+
+A(P("4.2 Altman Z-Score：非上市非制造业（课程涉及）", "body"))
+A(Spacer(1, 3))
+A(formula_box(["Z = 6.56·(NWC/TA) + 3.26·(RE/TA) + 1.05·(BV Equity / Total Liabilities)",
+               "      + 6.72·(EBIT/TA)"]))
+A(Spacer(1, 3))
+A(P("区间：Z &lt; 1.23 高破产概率；1.23–2.90 灰色区；Z &gt; 2.90 低破产概率。"
+    "<font color='#8a3b12'><b>课件特别注明：教材上印的这条公式是错的，以课件为准。</b></font>", "small"))
+A(Spacer(1, 6))
+
+A(P("4.3 困境中的价值分解（Pie Model）", "stept"))
+A(Spacer(1, 3))
+A(formula_box(["V_T = S + B + G + L",
+               "S 股权、B 债权、G 政府（税）、L 破产律师（困境成本）"]))
+A(Spacer(1, 4))
+A(P("资本结构只是决定<b>如何切饼</b>；但如果 L 变大，饼本身变小 —— 这是困境成本降低企业价值的机制。",
+    "small"))
+A(Spacer(1, 9))
+
+A(P("5. 资本结构四大理论（论述题必备）", "h2"))
+A(Spacer(1, 4))
+A(dtable(["理论", "核心主张", "关键词"], [
+    ["Trade-off Theory", "在税盾利益与困境成本之间取平衡，存在最优负债率",
+     "marginal subsidy = marginal cost"],
+    ["Signaling Theory", "负债或股利变化传递管理层对未来的私有信息", "举债 = 有信心"],
+    ["Agency Cost Theory", "负债约束管理层的自由现金流，降低代理成本，但增加股东-债权人冲突",
+     "free cash flow discipline"],
+    ["Pecking Order Theory", "融资顺序：内部留存 → 债务 → 股权（因信息不对称成本递增）",
+     "asymmetric information"],
+], [38 * mm, FRAME_W - 38 * mm - 40 * mm, 40 * mm]))
+A(Spacer(1, 9))
+
+A(PageBreak())
+A(P("6. Exam Solution Steps（Z-Score 计算题）", "h2"))
+A(Spacer(1, 4))
+A(step_block([
+    ("Step 1：确认用哪个版本",
+     ["上市制造业 → 5 项版（系数 3.3 / 1.2 / 1.0 / 0.6 / 1.4）",
+      "非上市非制造业 → 4 项版"]),
+    ("Step 2：逐项算比率，写清楚分子分母",
+     ["X1 = NWC/TA    X2 = RE/TA    X3 = EBIT/TA",
+      "X4 = MV Equity/BV Debt    X5 = Sales/TA"],
+     "每项单独一行，便于检查与拿步骤分。"),
+    ("Step 3：代入系数并加总",
+     ["Z = 3.3X3 + 1.2X1 + 1.0X5 + 0.6X4 + 1.4X2"]),
+    ("Step 4：对照区间下结论",
+     ["Z < 1.81 → 高破产风险；1.81–2.99 → 灰色；> 2.99 → 低风险"]),
+    ("Step 5：写解释",
+     ["说明该企业为何落在该区（哪个比率最弱）以及建议（如降杠杆、改善流动性）"]),
+], FRAME_W - 16))
+A(Spacer(1, 8))
+
+A(P("7. 课程例题：Knight vs Day（破产成本）", "stept"))
+A(Spacer(1, 4))
+A(P("<b>已知：</b>繁荣与衰退概率各 0.5，股权成本与利率均为 10%。"
+    "Knight 无负债；Day 有负债，繁荣时还本息 $60、衰退时 $50。", "small"))
+A(Spacer(1, 5))
+A(step_block([
+    ("Step 1：Knight（无杠杆）",
+     ["S_Knight = (0.5×51 + 0.5×1) / 1.1 = 26/1.1 = $23.64",
+      "V_Knight = B + S = 49 + 23.64 = $72.64"]),
+    ("Step 2：Day（有杠杆，无破产成本）",
+     ["S_Day = (0.5×40 + 0.5×0) / 1.1 = 20/1.1 = $18.18",
+      "B_Day = (0.5×60 + 0.5×50) / 1.1 = 55/1.1 = $50.00",
+      "V_Day = $18.18 + $50.00 = $68.18"]),
+    ("Step 3：加入 $15 破产成本",
+     ["衰退时债权人只能收回 60 − 15 = $45？按课件口径：B = (0.5×60 + 0.5×35)/1.1 = $43.18",
+      "S 不变 = $18.18",
+      "V_Day = $18.18 + $43.18 = $61.36"]),
+    ("Step 4：比较与解释",
+     ["破产成本使 V_Day 从 $68.18 降至 $61.36",
+      "债权人要求回报 = 60/43.18 − 1 = 39%，高风险对应高回报",
+      "承担成本的是股东：股权价值未变，但企业总价值下降"]),
+], FRAME_W - 16))
+A(Spacer(1, 4))
+A(callout([P("<b>结论：</b>破产可能性本身降低企业价值；<b>是破产成本（而非破产事件）侵蚀价值</b>，"
+              "且由股东最终承担。", "ans")], ACCENT_L, ACCENT, pad=7))
+A(Spacer(1, 9))
+
+A(PageBreak())
+A(P("8. Common Mistakes", "h2"))
+A(Spacer(1, 4))
+A(dtable(["常见错误", "正确处理"], [
+    ["Z-Score 第 4 项分子用账面股权", "必须用 <b>MV equity</b> / <b>BV total liabilities</b>"],
+    ["Z-Score 各项顺序记错", "按系数记：3.3·EBIT + 1.2·NWC + 1.0·Sales + 0.6·MV/BV + 1.4·RE，全部除以 TA"],
+    ["混淆上市/非上市版本", "上市制造业 5 项版；非上市非制造业 4 项版，系数不同"],
+    ["认为破产本身降低价值", "<b>破产成本</b>降低价值；无成本的破产只是重新分配"],
+    ["认为债权人承担困境成本", "最终由<b>股东</b>承担（事前以更高利率与更低股价体现）"],
+    ["忽略间接成本", "客户流失、员工离职等间接成本通常远大于法律费用"],
+    ["把 Trade-off 说成「负债越多越好」", "存在最优负债率：边际税盾利益 = 边际困境成本"],
+], [62 * mm, FRAME_W - 62 * mm]))
+A(Spacer(1, 9))
+
+A(P("9. Quick Check", "h2"))
+A(Spacer(1, 3))
+A(P("先独立作答，再核对要点。", "small"))
+A(Spacer(1, 4))
+FQC = [
+    ("某公司 TA = 800，NWC = 120，RE = 200，EBIT = 96，Sales = 1,000，MV equity = 480，BV debt = 600。"
+     "求 Z-Score。",
+     "X1=0.15, X2=0.25, X3=0.12, X5=1.25, X4=0.80；"
+     "Z = 3.3(0.12)+1.2(0.15)+1.0(1.25)+0.6(0.80)+1.4(0.25) = 0.396+0.18+1.25+0.48+0.35 = "
+     "<b>2.66</b> → 灰色区域。"),
+    ("Z = 1.40 意味着什么？",
+     "低于 1.81，属<b>高破产概率区</b>；应关注流动性、杠杆与盈利能力，并建议降低负债或补充权益。"),
+    ("直接成本与间接成本哪个更大？",
+     "<b>间接成本</b>通常更大（客户流失、人才流失、供应商收紧账期），法律费用只是冰山一角。"),
+    ("股东在困境中会采取哪三种自私策略？",
+     "① 冒大风险；② 投资不足（放弃正 NPV 项目）；③ 掏空资产（高股利、变卖资产）。"),
+    ("Pecking Order 的融资顺序是什么？为什么？",
+     "内部留存 → 债务 → 股权。因为信息不对称使股权发行的逆向选择成本最高。"),
+]
+for i, (q, a) in enumerate(FQC, 1):
+    A(CondPageBreak(80))
+    A(vstack([
+        [Paragraph(f"<b>Q{i}.</b> {q}", S["qtext"])],
+        [Spacer(1, 3)],
+        [callout([Paragraph("<b>答：</b>" + a, S["ans"])], ACCENT_L, ACCENT, pad=6)],
+    ]))
+    A(Spacer(1, 6))
+
+A(Spacer(1, 4))
+A(P("10. One-Sentence Exam Keyword", "h2"))
+A(Spacer(1, 4))
+A(callout([P("“VL = VU + TcB − PV(distress costs): debt helps until the marginal distress cost bites.”",
+             "ans"),
+           Spacer(1, 3),
+           P("税盾与困境成本权衡 · 破产成本而非破产本身 · Z 值越低风险越高 —— 这三句覆盖困境题得分点。",
+             "small")], GREEN_L, GREEN, pad=8))
+
+# ============================================================== 七、M&A
+A(PageBreak())
+A(band("七、Mergers &amp; Acquisitions 并购（L8）完整复习"))
+A(Spacer(1, 5))
+
+A(KeepTogether([
+    P("1. Topic Title", "h2"),
+    Spacer(1, 3),
+    P("<b>并购、协同效应与收购定价（M&amp;A, Synergy &amp; Acquisition NPV）</b>", "qtext"),
+    Spacer(1, 2),
+    P("关联考点：Synergy、现金／股票收购 NPV、Merger Premium、最高现金报价、最高换股比例、"
+      "Coinsurance Effect、代理问题。主要来源：Lecture 8。", "small"),
+    Spacer(1, 7),
+    P("2. Core Idea", "h2"),
+    Spacer(1, 3),
+    P("并购的价值来自<b>协同效应</b>：两家公司合并后的价值，超过各自独立价值之和。"
+      "收购方的决策仍然用 NPV 规则：<b>协同带来的增值，减去支付给目标公司股东的溢价，才是收购方的 NPV</b>。",
+      "body"),
+    Spacer(1, 3),
+]))
+A(callout([P("ΔV = V<sub>AB</sub> − (V<sub>A</sub> + V<sub>B</sub>)　　（协同效应）<br/>"
+             "NPV = (V<sub>B</sub> + ΔV) − 收购成本　　　<b>收购成本 = 支付的金额</b>", "ans")],
+          ACCENT_L, ACCENT, pad=8))
+A(Spacer(1, 8))
+
+A(P("3. Key Definitions", "h2"))
+A(Spacer(1, 4))
+A(dtable(["概念", "考试定义与注意点"], [
+    ["Synergy（协同效应）", "V<sub>AB</sub> − (V<sub>A</sub> + V<sub>B</sub>)；来源包括规模经济、"
+                            "纵向整合、资源互补、税收利益、提高负债能力。"],
+    ["Merger Premium（并购溢价）", "收购价超过目标公司独立市价的部分，由目标公司股东获得。"],
+    ["Cash Acquisition", "以现金支付，NPV = (V<sub>B</sub> + ΔV) − 现金成本。简单直接。"],
+    ["Stock Acquisition", "以股票支付，成本取决于<b>合并后</b>股价与新发行股数，计算更复杂。"],
+    ["Exchange Ratio（换股比例）", "收购 1 股目标公司股票所需支付的收购方股数。"],
+    ["Maximum Cash Offer", "使 NPV = 0 的现金报价；超过此价即为负 NPV。"],
+    ["Coinsurance Effect", "合并后现金流相关性下降、破产概率降低，可提高负债能力从而增值。"],
+    ["Tender Offer vs 公开市场回购", "要约收购给出明确价格，信号更强。"],
+], [45 * mm, FRAME_W - 45 * mm]))
+A(Spacer(1, 9))
+
+A(PageBreak())
+A(P("4. Essential Formulas", "h2"))
+A(Spacer(1, 4))
+A(P("4.1 现金收购", "stept"))
+A(Spacer(1, 3))
+A(formula_box(["ΔV = V_AB − (V_A + V_B)",
+               "成本（现金）= 每股现金报价 × 目标公司股数",
+               "NPV = (V_B + ΔV) − 现金成本",
+               "合并后价值 V_AB = V_A + NPV"]))
+A(Spacer(1, 6))
+
+A(P("4.2 股票收购", "stept"))
+A(Spacer(1, 3))
+A(formula_box(["换股比例 = 支付给目标公司的新股数 / 目标公司原有股数",
+               "合并后股价 P_AB = V_AB / (A 原有股数 + 新发行股数)",
+               "实际成本 = 新发行股数 × P_AB = [V_AB/(N_A + x)] × x",
+               "NPV = (V_B + ΔV) − 实际成本"]))
+A(Spacer(1, 4))
+A(callout([P("<b>为什么股票收购的成本更高？</b>因为目标公司股东成为合并后企业的股东，"
+              "<b>分享了协同效应的一部分</b>；而现金收购中，协同全部归收购方（扣除溢价后）。", "small")],
+          WARN_L, WARN, pad=7))
+A(Spacer(1, 6))
+
+A(P("4.3 最高报价", "stept"))
+A(Spacer(1, 3))
+A(formula_box(["令 NPV = 0  ⇒  收购成本 = V_B + ΔV",
+               "最高现金报价（每股）= (V_B + ΔV) / 目标公司股数",
+               "最高换股数 x：  [V_AB/(N_A + x)] × x  <  V_B + ΔV"]))
+A(Spacer(1, 9))
+
+A(P("5. Exam Solution Steps", "h2"))
+A(Spacer(1, 4))
+A(step_block([
+    ("Step 1：算双方独立价值",
+     ["V_A = A 股数 × 股价        V_B = B 股数 × 股价"]),
+    ("Step 2：算协同效应",
+     ["ΔV = 协同现金流 / 折现率    或    ΔV = V_AB − (V_A + V_B)"]),
+    ("Step 3：算收购成本",
+     ["现金：成本 = 每股报价 × 股数",
+      "股票：成本 = [V_AB/(N_A + x)] × x"]),
+    ("Step 4：算 NPV",
+     ["NPV = (V_B + ΔV) − 成本"]),
+    ("Step 5：最高报价",
+     ["成本上限 = V_B + ΔV；除以股数得每股上限"]),
+    ("Step 6：写财务解释",
+     ["NPV > 0 才收购；溢价不能吃掉全部协同"]),
+], FRAME_W - 16))
+A(Spacer(1, 9))
+
+A(PageBreak())
+A(P("6. 课程例题 1：现金收购", "stept"))
+A(Spacer(1, 4))
+A(P("<b>已知：</b>目标公司 1,400 股，股价 $26；协同效应 ΔV = $5,500；A 公司愿以每股 $29 现金收购。",
+    "small"))
+A(Spacer(1, 5))
+A(step_block([
+    ("Step 1：目标公司独立价值",
+     ["V_B = 1,400 × $26 = $36,400"]),
+    ("Step 2：目标公司对收购方的价值",
+     ["V_B* = V_B + ΔV = $36,400 + $5,500 = $41,900"]),
+    ("Step 3：收购成本",
+     ["现金成本 = 1,400 × $29 = $40,600"]),
+    ("Step 4：NPV",
+     ["NPV = $41,900 − $40,600 = $1,300  →  收购"]),
+    ("Step 5：验算（用溢价口径）",
+     ["支付溢价 = ($29 − $26) × 1,400 = $4,200",
+      "NPV = ΔV − 溢价 = $5,500 − $4,200 = $1,300  ✓"]),
+], FRAME_W - 16))
+A(Spacer(1, 4))
+A(callout([P("<b>答案：</b>NPV = <b>+$1,300</b>，溢价 $4,200 小于协同 $5,500，收购创造价值。", "ans")],
+          ACCENT_L, ACCENT, pad=7))
+A(Spacer(1, 8))
+
+A(CondPageBreak(300))
+A(P("7. 课程例题 2：股票收购", "stept"))
+A(Spacer(1, 4))
+A(P("<b>已知：</b>A 公司价值 $500、25 股；B 公司价值 $100、10 股；均为全股权；"
+    "合并后 V<sub>AB</sub> = $700；A 愿以 8 股新股换取 B 全部股份。", "small"))
+A(Spacer(1, 5))
+A(step_block([
+    ("Step 1：协同效应",
+     ["ΔV = V_AB − (V_A + V_B) = 700 − (500 + 100) = $100"]),
+    ("Step 2：换股比例",
+     ["8 股新股 / 10 股旧股 = 0.8 : 1"]),
+    ("Step 3：合并后股价",
+     ["P_AB = $700 / (25 + 8) = $21.21"]),
+    ("Step 4：实际成本",
+     ["成本 = 8 × $21.21 = $169.70"]),
+    ("Step 5：NPV",
+     ["NPV = (V_B + ΔV) − 成本 = (100 + 100) − 169.70 = $30.30"]),
+    ("Step 6：最高现金报价（每股 B）",
+     ["成本上限 = V_B + ΔV = $200",
+      "每股上限 = $200 / 10 = $20"]),
+    ("Step 7：最高换股数",
+     ["令 [700/(25 + x)] × x &lt; 200  ⇒  x &lt; 10 股"]),
+], FRAME_W - 16))
+A(Spacer(1, 4))
+A(callout([P("<b>答案：</b>换股比例 <b>0.8:1</b>；合并后股价 <b>$21.21</b>；实际成本 <b>$169.70</b>；"
+              "NPV <b>+$30.30</b>；最高现金报价 <b>$20/股</b>；最高换股数 <b>10 股</b>。", "ans")],
+          ACCENT_L, ACCENT, pad=7))
+A(Spacer(1, 9))
+
+A(PageBreak())
+A(P("8. Common Mistakes", "h2"))
+A(Spacer(1, 4))
+A(dtable(["常见错误", "正确处理"], [
+    ["股票收购用目标公司独立股价算成本",
+     "必须用<b>合并后</b>股价 P<sub>AB</sub> × 新发行股数"],
+    ["把 ΔV 直接当作 NPV", "NPV = ΔV − 支付给目标公司的溢价"],
+    ["最高报价用 V<sub>B</sub> 而非 V<sub>B</sub> + ΔV",
+     "上限是 <b>V<sub>B</sub> + ΔV</b>（目标公司对收购方的全部价值）"],
+    ["换股比例方向搞反", "换股比例 = 支付的新股数 / 目标公司<b>原有</b>股数"],
+    ["忘记加新发行股数到分母", "P<sub>AB</sub> 的分母是 N<sub>A</sub> + 新发行股数"],
+    ["认为并购一定创造价值", "只有 ΔV &gt; 溢价时收购方股东才获益"],
+    ["混淆 Coinsurance 与协同", "Coinsurance 是<b>破产概率下降</b>带来的负债能力提升"],
+], [64 * mm, FRAME_W - 64 * mm]))
+A(Spacer(1, 9))
+
+A(P("9. Quick Check", "h2"))
+A(Spacer(1, 3))
+A(P("先独立作答，再核对要点。", "small"))
+A(Spacer(1, 4))
+MQC = [
+    ("A 价值 800（40 股），B 价值 300（20 股），ΔV = 150。B 接受每股 $18 现金。求 NPV。",
+     "成本 = 20 × 18 = $360；V<sub>B</sub>+ΔV = 300+150 = $450；NPV = 450 − 360 = <b>+$90</b>。"),
+    ("同上，若以 10 股新股支付，求实际成本与 NPV。",
+     "V<sub>AB</sub> = 800+300+150 = 1,250；P<sub>AB</sub> = 1,250/(40+10) = $25；"
+     "成本 = 10 × 25 = $250；NPV = 450 − 250 = <b>+$200</b>。"),
+    ("最高现金报价（每股）是多少？",
+     "上限 = V<sub>B</sub> + ΔV = $450；每股 = 450/20 = <b>$22.50</b>。"),
+    ("为什么股票收购对收购方而言成本更高？",
+     "目标公司股东成为合并后股东，<b>分享协同效应</b>；现金收购则把协同（扣溢价后）留给收购方。"),
+    ("Coinsurance Effect 指什么？",
+     "合并后现金流相关性下降、破产概率降低，企业可以提高负债、多享受税盾，从而增值。"),
+]
+for i, (q, a) in enumerate(MQC, 1):
+    A(CondPageBreak(80))
+    A(vstack([
+        [Paragraph(f"<b>Q{i}.</b> {q}", S["qtext"])],
+        [Spacer(1, 3)],
+        [callout([Paragraph("<b>答：</b>" + a, S["ans"])], ACCENT_L, ACCENT, pad=6)],
+    ]))
+    A(Spacer(1, 6))
+
+A(Spacer(1, 4))
+A(P("10. One-Sentence Exam Keyword", "h2"))
+A(Spacer(1, 4))
+A(callout([P("“NPV = (VB + ΔV) − cost: never pay more than the target is worth to you.”", "ans"),
+           Spacer(1, 3),
+           P("协同减溢价 · 股票收购用合并后股价 · 上限是 V<sub>B</sub>+ΔV —— 这三句覆盖并购题得分点。",
+             "small")], GREEN_L, GREEN, pad=8))
+
+# ============================================================== 八、Final Revision Priorities
+A(PageBreak())
+A(band("八、Final Revision Priorities 考前最后冲刺"))
+A(Spacer(1, 6))
+
+A(P("1. 公式速查卡（考前 30 分钟看这一页）", "h2"))
+A(Spacer(1, 4))
+A(dtable(["主题", "必背公式"], [
+    ["WACC", "R<sub>WACC</sub> = (S/V)R<sub>S</sub> + (B/V)R<sub>B</sub>(1−T<sub>C</sub>) + (PS/V)R<sub>PS</sub>"],
+    ["CAPM / DDM", "R<sub>S</sub> = R<sub>F</sub> + β(MRP)　|　R<sub>S</sub> = Div<sub>1</sub>/P<sub>0</sub> + g"],
+    ["发行成本", "f<sub>A</sub> = (S/V)f<sub>S</sub> + (B/V)f<sub>B</sub>　|　募资额 = I/(1 − f<sub>A</sub>)"],
+    ["MM I", "无税 V<sub>L</sub> = V<sub>U</sub>　|　有税 V<sub>L</sub> = V<sub>U</sub> + T<sub>C</sub>B"],
+    ["MM II", "R<sub>S</sub> = R<sub>0</sub> + (B/S<sub>L</sub>)(1 − T<sub>C</sub>)(R<sub>0</sub> − R<sub>B</sub>)"],
+    ["Z-Score", "3.3(EBIT/TA) + 1.2(NWC/TA) + 1.0(Sales/TA) + 0.6(MV eq/BV debt) + 1.4(RE/TA)"],
+    ["租赁 NAL", "C<sub>0</sub> − (L(1−T<sub>C</sub>) + D·T<sub>C</sub>) × PVIFA(R<sub>B</sub>(1−T<sub>C</sub>), n)"],
+    ["期初付款", "只有租赁项 ×(1 + r)，税盾不变"],
+    ["现金收购", "NPV = (V<sub>B</sub> + ΔV) − 现金成本"],
+    ["股票收购", "成本 = [V<sub>AB</sub>/(N<sub>A</sub> + x)] × x"],
+    ["除息价 / Homemade", "P<sub>ex</sub> = P − Div　|　卖出股数 = 差额 / P<sub>ex</sub>"],
+    ["回购 vs 派现", "P/E 相同；回购使 EPS 上升（分母变小）"],
+    ["权利发行", "P<sub>ex</sub> = (N·P<sub>old</sub> + P<sub>sub</sub>)/(N+1)；权利价 = (P<sub>old</sub>−P<sub>sub</sub>)/(N+1)"],
+    ["可转债", "SBV = 面值/(1+r)<super>n</super>；转换价值 = 比率 × P；期权价值 = 价格 − SBV"],
+    ["可赎回债券", "赎回权价值 = 概率加权(不可赎回价 − 赎回价)/1+r"],
+], [30 * mm, FRAME_W - 30 * mm]))
+A(Spacer(1, 9))
+
+A(P("2. 三类陷阱（每题都可能考）", "h2"))
+A(Spacer(1, 4))
+A(dtable(["类别", "典型表现", "应对"], [
+    ["<b>折现率</b>",
+     "租赁用 WACC；NAL 用税前利率；项目风险不同却用公司 WACC",
+     "先问「这是什么风险的现金流」，再选利率"],
+    ["<b>口径</b>",
+     "V<sub>L</sub> 与 S<sub>L</sub> 混用；MV 与 BV 混用；每股价与总价混用；年与半年混用",
+     "在草稿上标明每个数字的口径"],
+    ["<b>符号/方向</b>",
+     "NAL 正负判反；除息日买卖方向搞反；税盾当成收益而非损失；MM II 权重用原始 S",
+     "结论写成一句话再验算一次"],
+], [24 * mm, FRAME_W - 24 * mm - 52 * mm, 52 * mm]))
+A(Spacer(1, 9))
+
+A(P("3. 答题模板（计算题通用）", "h2"))
+A(Spacer(1, 4))
+A(step_block([
+    ("① 列已知并统一口径",
+     ["把题目数字抄成一张表：金额、比率、期间、税前/税后"]),
+    ("② 写出公式（不带数字）",
+     ["先把公式抄下来，确保评分人能对照给分"]),
+    ("③ 逐步代入，保留 4 位小数",
+     ["中间不要过早四舍五入，最后再按题目要求取整"]),
+    ("④ 给结论，并用方框/下划线标出",
+     ["「NPV = $32,212 > 0，故应租赁」——结论 + 方向"]),
+    ("⑤ 写一句财务解释",
+     ["说明经济含义（税盾、风险、价值创造），而非重复数字"]),
+], FRAME_W - 16))
+A(Spacer(1, 9))
+
+A(P("4. 时间分配建议（以 3 小时考试为例）", "h2"))
+A(Spacer(1, 4))
+A(dtable(["阶段", "时间", "任务"], [
+    ["第 1 遍", "10 分钟", "通读全卷，标记题型与分值，先做最有把握的计算题"],
+    ["第 2 遍", "120 分钟", "按「先 P0 计算、后 P1 概念、最后论述」顺序作答"],
+    ["第 3 遍", "30 分钟", "补齐所有结论句与解释；检查单位与符号"],
+    ["机动", "20 分钟", "复查最易错的折现率与口径问题"],
+], [24 * mm, 22 * mm, FRAME_W - 46 * mm]))
+A(Spacer(1, 9))
+
+A(P("5. 最后自查清单", "h2"))
+A(Spacer(1, 4))
+for txt in [
+    "WACC：权重用市场价值，债务乘 (1 − T<sub>C</sub>)，优先股不乘 —— 我能不看笔记写出来吗？",
+    "MM：有税才有税盾；S<sub>L</sub> = V<sub>L</sub> − B；MM II 权重用 S<sub>L</sub>。",
+    "Z-Score：五项系数与区间（1.81 / 2.99）能默写吗？",
+    "租赁：折现率是 R<sub>B</sub>(1 − T<sub>C</sub>)；期初付款只调整租赁项。",
+    "并购：股票收购成本用合并后股价；上限是 V<sub>B</sub> + ΔV。",
+    "股利：P<sub>ex</sub> = P − Div；回购提高 EPS 但不创造价值。",
+    "每一道计算题，我都写了「结论 + 财务解释」吗？",
+]:
+    A(Paragraph(txt, S["body"], bulletText="☐"))
+A(Spacer(1, 8))
+
+A(callout([P("<b>考前最后一句话：</b>「先定折现率，再列现金流，最后写解释。」"
+              "这三步覆盖本课程绝大多数计算题。", "ans")], GREEN_L, GREEN, pad=8))
 
 Doc("/home/user/claude-code/FIN3004_公司金融复习笔记.pdf").build(story)
 print("built")
