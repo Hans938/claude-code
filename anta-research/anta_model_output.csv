@@ -1,0 +1,72 @@
+section,key,value
+fx,USD_HKD,7.8376
+fx,EUR_HKD,8.3666
+fx,CNY_HKD,1.172
+fx,HKD_CNY,0.8532423208191127
+fx,USD_CNY,6.687372013651878
+fx,EUR_CNY,7.138737201365188
+core,LTM_2026H1,13018
+core,FY2025,12385
+core,1H2026,7230
+core,2H2025,5788
+core_fwd,FY2026E,"{""bear"": 11500, ""base"": 13000, ""bull"": 14500}"
+core_fwd,FY2027E,"{""bear"": 12600, ""base"": 14200, ""bull"": 15800}"
+peer_stats,pe_f26,"{""mean"": 9.433333333333334, ""median"": 7.5}"
+peer_stats,pe_f27,"{""mean"": 8.799999999999999, ""median"": 6.6}"
+peer_stats,ev_ebitda,"{""mean"": 2.6333333333333333, ""median"": 2.5}"
+peer_stats,pb,"{""mean"": 0.84, ""median"": 0.8}"
+peer_stats,roe,"{""mean"": 0.12, ""median"": 0.135}"
+peer_stats,divyld,"{""mean"": 0.06733333333333333, ""median"": 0.075}"
+market_implied,mcap_rmb,186039.5200485495
+market_implied,amer_rmb,45827.29211505784
+market_implied,puma_rmb,5631.3432963399755
+market_implied,core_equity_rmb,134580.88463715167
+market_implied,core_pe_ltm,10.338061502316153
+market_implied,core_pe_26e,10.35237574131936
+market_implied,core_pe_27e,9.477527087123358
+market_implied,core_ev,112818.25349380696
+market_implied,core_ev_ebitda,4.099500490327288
+market_implied,upside_base,0.04600968572959685
+market_implied,upside_nodisc,0.16223298414399645
+SOTP_bear,core_rmb,103500.0
+SOTP_bear,amer_rmb,36661.833692046275
+SOTP_bear,puma_rmb,4505.074637071981
+SOTP_bear,netcash_rmb,24000.0
+SOTP_bear,nci_rmb,-6600.0
+SOTP_bear,subtotal_rmb,162066.90832911828
+SOTP_bear,disc,0.2
+SOTP_bear,total_rmb,129653.52666329463
+SOTP_bear,total_hkd_bn,151.9539332493813
+SOTP_bear,per_share,54.84712358824881
+SOTP_bear,core_pct,0.6386251275295312
+SOTP_bear,amer_pct,0.226214185671976
+SOTP_bear,puma_pct,0.02779762188048454
+SOTP_bear,nc_pct,0.14808698609380433
+SOTP_base,core_rmb,143000.0
+SOTP_base,amer_rmb,45827.29211505784
+SOTP_base,puma_rmb,5631.3432963399755
+SOTP_base,netcash_rmb,28362.63114334471
+SOTP_base,nci_rmb,-6600.0
+SOTP_base,subtotal_rmb,216221.26655474253
+SOTP_base,disc,0.1
+SOTP_base,total_rmb,194599.13989926828
+SOTP_base,total_hkd_bn,228.0701919619424
+SOTP_base,per_share,82.32096226691927
+SOTP_base,core_pct,0.6613595520854814
+SOTP_base,amer_pct,0.21194627543010605
+SOTP_base,puma_pct,0.02604435440634255
+SOTP_base,nc_pct,0.13117410509739988
+SOTP_bull,core_rmb,195750.0
+SOTP_bull,amer_rmb,54992.75053806941
+SOTP_bull,puma_rmb,6757.611955607969
+SOTP_bull,netcash_rmb,32000.0
+SOTP_bull,nci_rmb,-6600.0
+SOTP_bull,subtotal_rmb,282900.3624936774
+SOTP_bull,disc,0.05
+SOTP_bull,total_rmb,268755.34436899354
+SOTP_bull,total_hkd_bn,314.9812636004604
+SOTP_bull,per_share,113.69114259335944
+SOTP_bull,core_pct,0.6919397284419345
+SOTP_bull,amer_pct,0.19438911301960052
+SOTP_bull,puma_pct,0.023886897478821705
+SOTP_bull,nc_pct,0.11311402968144013
