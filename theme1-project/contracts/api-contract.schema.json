@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "finflow/api-contract-v0.1",
+  "title": "FinFlow risk/assess contract v0.1",
+  "description": "Bob-a-Thon Theme 1 - POST /api/v1/risk/assess 请求/响应契约。提案字段以 x-proposal 标注，待 C 确认。",
+  "type": "object",
+  "oneOf": [
+    { "$ref": "#/$defs/assessRequest" },
+    { "$ref": "#/$defs/assessResponse" },
+    { "$ref": "#/$defs/errorResponse" }
+  ],
+  "$defs": {
+    "scenario": {
+      "type": "string",
+      "enum": ["marketplace"],
+      "description": "场景枚举；其余场景待 C 定义"
+    },
+    "riskLevel": {
+      "type": "string",
+      "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"],
+      "x-proposal": "分级阈值 0-39 / 40-69 / 70-84 / 85-100"
+    },
+    "protectionOption": {
+      "type": "string",
+      "enum": ["MICRO_ESCROW", "REVERSIBLE_CLEARING", "DIRECT_TRANSFER"],
+      "x-proposal": "枚举全集待 C 确认"
+    },
+    "assessRequest": {
+      "type": "object",
+      "required": ["amount", "recipient_id", "scenario"],
+      "properties": {
+        "amount": { "type": "number", "exclusiveMinimum": 0, "description": "转账金额" },
+        "recipient_id": { "type": "string", "minLength": 1, "description": "收款人标识" },
+        "chat_message": { "type": ["string", "null"], "description": "聊天记录原文，可空" },
+        "scenario": { "$ref": "#/$defs/scenario" }
+      },
+      "additionalProperties": false,
+      "examples": [{
+        "amount": 2000,
+        "recipient_id": "seller_001",
+        "chat_message": "Please transfer now urgently",
+        "scenario": "marketplace"
+      }]
+    },
+    "assessResponse": {
+      "type": "object",
+      "required": ["risk_score", "risk_level", "risk_factors", "recommended_action", "protection_options"],
+      "properties": {
+        "risk_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "risk_level": { "$ref": "#/$defs/riskLevel" },
+        "risk_factors": { "type": "array", "items": { "type": "string" } },
+        "recommended_action": { "$ref": "#/$defs/protectionOption" },
+        "protection_options": { "type": "array", "items": { "$ref": "#/$defs/protectionOption" }, "minItems": 1 }
+      },
+      "additionalProperties": false,
+      "x-invariants": [
+        "recommended_action 必须属于 protection_options"
+      ],
+      "examples": [{
+        "risk_score": 68,
+        "risk_level": "MEDIUM",
+        "risk_factors": ["Unknown recipient", "Urgent payment request"],
+        "recommended_action": "MICRO_ESCROW",
+        "protection_options": ["MICRO_ESCROW", "REVERSIBLE_CLEARING"]
+      }]
+    },
+    "errorResponse": {
+      "type": "object",
+      "x-proposal": "错误信封结构待 C 确认",
+      "required": ["error"],
+      "properties": {
+        "error": {
+          "type": "object",
+          "required": ["code", "message"],
+          "properties": {
+            "code": { "type": "string", "enum": ["INVALID_REQUEST"] },
+            "message": { "type": "string" },
+            "details": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["field", "message"],
+                "properties": {
+                  "field": { "type": "string" },
+                  "message": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

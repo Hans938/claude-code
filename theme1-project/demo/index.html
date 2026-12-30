@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinFlow · 付款风险助手 — Bob-a-Thon Theme 1</title>
+<style>
+  :root { --bg:#0f1117; --card:#1a1d27; --line:#2a2e3d; --txt:#e8eaf0; --sub:#9aa0b0;
+          --low:#2ecc71; --med:#f5a623; --high:#e74c3c; --crit:#8e24aa; --acc:#4f8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--txt); font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; padding:24px; }
+  .wrap { max-width:1060px; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
+  h1 { font-size:22px; } h1 span { color:var(--acc); }
+  header small { color:var(--sub); }
+  .sub { color:var(--sub); font-size:13px; margin-bottom:20px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:800px){ .grid{grid-template-columns:1fr;} }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }
+  .card h2 { font-size:15px; margin-bottom:12px; color:var(--acc); }
+  label { display:block; font-size:13px; color:var(--sub); margin:10px 0 4px; }
+  input, select, textarea { width:100%; background:#0f1117; color:var(--txt); border:1px solid var(--line);
+    border-radius:8px; padding:9px 11px; font:inherit; }
+  textarea { min-height:64px; resize:vertical; }
+  button { width:100%; margin-top:14px; background:var(--acc); color:#fff; border:0; border-radius:8px;
+    padding:11px; font:600 15px inherit; cursor:pointer; }
+  button:hover { filter:brightness(1.1); }
+  button:disabled { opacity:.5; cursor:wait; }
+  .score { font-size:44px; font-weight:700; line-height:1; }
+  .chip { display:inline-block; padding:3px 10px; border-radius:99px; font-size:12px; font-weight:700; color:#0f1117; }
+  .factors { list-style:none; margin:8px 0; }
+  .factors li { background:#0f1117; border:1px solid var(--line); border-radius:8px; padding:7px 11px; margin:6px 0; font-size:13px; }
+  .opt { display:flex; align-items:center; gap:8px; background:#0f1117; border:1px solid var(--line);
+    border-radius:8px; padding:9px 11px; margin:6px 0; font-size:13px; cursor:pointer; }
+  .opt.rec { border-color:var(--acc); }
+  .opt b { color:var(--acc); }
+  .muted { color:var(--sub); font-size:12px; }
+  .err { display:none; background:#2a1518; border:1px solid var(--high); color:#ffb4ae; border-radius:8px; padding:10px 12px; font-size:13px; margin-top:12px; }
+  .decision { margin-top:12px; padding:10px 12px; border-radius:8px; background:#12211a; border:1px solid var(--low); font-size:13px; display:none; }
+  .placeholder { color:var(--sub); text-align:center; padding:36px 0; font-size:14px; }
+  code { background:#0f1117; border:1px solid var(--line); border-radius:4px; padding:1px 6px; font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>FinFlow<span> · 付款风险助手</span></h1>
+    <small>Theme 1 · NexGen of Banking</small>
+  </header>
+  <p class="sub">用户要做的决定：<b>这笔钱直接转，还是用保护方式转？</b> —— 输入转账信息，获得风险提示与保护选项（契约 v0.1，演示桩引擎）。</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>① 转账信息</h2>
+      <label for="amount">金额</label>
+      <input id="amount" type="number" value="2000" min="0">
+      <label for="recipient">收款人 ID</label>
+      <input id="recipient" type="text" value="seller_001">
+      <label for="scenario">场景</label>
+      <select id="scenario"><option value="marketplace">marketplace（C2C 市场）</option></select>
+      <label for="chat">聊天记录（可空）</label>
+      <textarea id="chat" placeholder="Please transfer now urgently">Please transfer now urgently</textarea>
+      <button id="go" onclick="assess()">评估风险</button>
+      <div class="err" id="err"></div>
+    </section>
+
+    <section class="card">
+      <h2>② 风险评估（POST /api/v1/risk/assess）</h2>
+      <div id="result" class="placeholder">点击「评估风险」查看结果</div>
+    </section>
+  </div>
+</div>
+
+<script>
+const LEVEL = {
+  LOW:      { c:'#2ecc71', t:'低风险' },
+  MEDIUM:   { c:'#f5a623', t:'中风险' },
+  HIGH:     { c:'#e74c3c', t:'高风险' },
+  CRITICAL: { c:'#b354f0', t:'极高风险' },
+};
+const ACTION = { DIRECT_TRANSFER:'直接转账', MICRO_ESCROW:'微托管', REVERSIBLE_CLEARING:'可逆清算' };
+
+function showErr(msg){ const e=document.getElementById('err'); e.style.display='block';
+  e.innerHTML = '<b>请求被拒绝：</b>' + msg; }
+
+async function assess(){
+  const btn = document.getElementById('go');
+  const err = document.getElementById('err');
+  err.style.display='none';
+  const body = {
+    amount: Number(document.getElementById('amount').value),
+    recipient_id: document.getElementById('recipient').value.trim(),
+    chat_message: document.getElementById('chat').value.trim() || null,
+    scenario: document.getElementById('scenario').value,
+  };
+  if (!(body.amount > 0)) return showErr('金额必须大于 0');
+  if (!body.recipient_id) return showErr('收款人 ID 不能为空');
+  btn.disabled = true;
+  try {
+    const r = await fetch('/api/v1/risk/assess', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body),
+    });
+    const data = await r.json();
+    if (!r.ok) {
+      if (data && data.error) showErr('[' + data.error.code + '] ' + data.error.message +
+        '：' + (data.error.details||[]).map(d=>d.field+' '+d.message).join('；'));
+      else showErr('HTTP ' + r.status);
+      return;
+    }
+    render(data);
+  } catch (e) { showErr('无法连接后端：' + e.message); }
+  finally { btn.disabled = false; }
+}
+
+function render(d){
+  const lv = LEVEL[d.risk_level] || LEVEL.MEDIUM;
+  const opts = d.protection_options.map(o =>
+    '<label class="opt' + (o===d.recommended_action?' rec':'') + '">' +
+    '<input type="radio" name="opt" value="'+o+'" '+(o===d.recommended_action?'checked':'')+'>' +
+    '<span>' + (ACTION[o]||o) + ' ('+o+')' + (o===d.recommended_action?' <b>← 推荐</b>':'') + '</span></label>'
+  ).join('');
+  document.getElementById('result').innerHTML =
+    '<div style="display:flex;align-items:center;gap:14px">' +
+      '<div class="score" style="color:'+lv.c+'">'+d.risk_score+'</div>' +
+      '<div><span class="chip" style="background:'+lv.c+'">'+d.risk_level+' · '+lv.t+'</span>' +
+      '<div class="muted" style="margin-top:4px">风险分 0–100</div></div>' +
+    '</div>' +
+    '<h2 style="margin:14px 0 0">风险因素</h2>' +
+    (d.risk_factors.length ? '<ul class="factors">'+d.risk_factors.map(f=>'<li>⚠️ '+f+'</li>').join('')+'</ul>'
+                           : '<p class="muted" style="margin:8px 0">未发现风险信号</p>') +
+    '<h2>③ 你的决定（用户决策点）</h2>' + opts +
+    '<button onclick="decide()">确认选择</button>' +
+    '<div class="decision" id="decision"></div>';
+}
+
+function decide(){
+  const sel = document.querySelector('input[name="opt"]:checked');
+  const box = document.getElementById('decision');
+  if (!sel) return;
+  box.style.display = 'block';
+  box.textContent = '✅ 已选择：' + (ACTION[sel.value]||sel.value) + '（' + sel.value +
+    '）。演示环境仅记录在页面；提交版将把决定写回订单流程。';
+}
+</script>
+</body>
+</html>

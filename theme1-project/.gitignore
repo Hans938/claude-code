@@ -1,11 +1,21 @@
-# 本地环境与敏感文件
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# Node / 前端
+node_modules/
+dist/
+build/
+
+# 环境与敏感文件
 .env
 .env.*
 *.local
 *.pem
 *.key
+
+# 系统
 .DS_Store
-__pycache__/
-node_modules/
-dist/
-build/
+.pytest_cache/

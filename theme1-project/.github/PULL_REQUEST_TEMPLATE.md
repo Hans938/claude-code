@@ -1,15 +1,14 @@
 ## 变更说明
 
-<!-- 简要说明本次改动与对应任务编号（如 C-1） -->
+<!-- 任务编号（如 C-1）+ 简述 -->
 
-## 关联任务 / 契约
+## 契约影响
 
-- 任务编号：
-- 是否涉及 API Contract：`contracts/` 或 `docs/API_CONTRACT.md` 是否有更新：
+- 是否改动 docs/API_CONTRACT.md / contracts/api-contract.schema.json：
+- 契约测试是否全部通过（13 项）：
 
 ## 自检
 
-- [ ] 内容与 API Contract 一致
 - [ ] 未包含密钥、令牌或敏感信息
-- [ ] 仅向私有仓库提交，未外发共享链接
+- [ ] docs/C_TASKS.md 已更新任务状态
 - [ ] 已通知 @Hans938 审核

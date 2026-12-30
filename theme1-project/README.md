@@ -1,49 +1,58 @@
-# Theme 1 — 团队协作项目
+# FinFlow · 付款风险助手 — Bob-a-Thon Theme 1（NexGen of Banking）
 
-> 状态：**待初始化到 GitHub 私有仓库**（当前为本地暂存脚手架，尚未推送）
-> 负责人：@Hans938（仓库所有者）
+> 用户在付款那一刻要做的决定：**这笔钱直接转，还是用保护方式转？**
+> 团队：3 人（2 coding + 1 整合/one-pager） · 仓库所有者：@Hans938 · 契约负责人：C
+> 状态：脚手架 + 契约 v0.1 完成；**推送至 `Bob_Hans_FinFlow` 待授权**
 
-## 项目定位
+## 快速开始（三人今天都能跑）
 
-按 Theme 1 方向推进的团队协作仓库，用于集中管理：
+```bash
+# 1) 后端 + 演示页（一条命令）
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 
-1. **C 的工作成果**（今天 2026-12-30 与明天 2026-12-31 的任务产出，完成后放入本仓库）
-2. **API Contract**（接口契约文档与对应的对接实现）
-3. **三人分工的整合与 one-pager 细化材料**
+# 2) 浏览器打开 http://localhost:8000 —— 演示页已预填 C 的验收样例
+# 3) 契约测试（13 项）
+pip install -r requirements-dev.txt
+PYTHONPATH=. pytest tests/ -q     # 13 passed
+```
+
+## 仓库结构
+
+```text
+├── README.md                        # 本文件
+├── backend/                         # FastAPI 实现（契约 v0.1 参考实现）
+│   ├── main.py                      # 端点 + 统一错误信封
+│   ├── risk_engine.py               # 演示打分桩（C 明天替换真实模型）
+│   ├── requirements*.txt
+│   └── tests/test_api.py            # 13 项契约测试（验收样例逐字段锁定）
+├── demo/index.html                  # 零构建演示页（用户决策点交互）
+├── contracts/api-contract.schema.json   # JSON Schema（机器可读契约）
+├── docs/
+│   ├── API_CONTRACT.md              # ★ C 今天任务：契约 v0.1
+│   ├── requirements.md              # /bob-pm 产出：R1–R8
+│   ├── design.md                    # /bob-architect 产出：B1–B4
+│   ├── ONE_PAGER.md                 # Theme 1 提交材料（草案）
+│   ├── TECH_STACK.md                # 技术栈提案（今天需确认）
+│   ├── C_TASKS.md                   # C 今天/明天任务与验收对照
+│   ├── TEAM_PLAN.md                 # 三人分工
+│   ├── ACCESS_POLICY.md             # 仓库权限规则
+│   └── backlog-import.csv           # 看板导入（GitHub Projects）
+└── .bob/skills/                     # 比赛 BMAD 四角色 skill（/bob-pm 等）
+```
 
 ## 访问权限（所有者审批制）
 
-- 仓库为 **Private（私有）**，任何队友默认无法访问。
-- 只有仓库所有者 @Hans938 可以邀请队友成为 Collaborator；未经授权不得共享、fork 或公开。
-- `.github/CODEOWNERS` 规定所有文件的变更需 @Hans938 审核。
-- 详见 [docs/ACCESS_POLICY.md](docs/ACCESS_POLICY.md)。
+- 目标仓库 `Hans938/Bob_Hans_FinFlow`：**Private**，仅 @Hans938 邀请队友后可访问，详见 docs/ACCESS_POLICY.md
+- `.github/CODEOWNERS`：所有变更需 @Hans938 审核
 
-## 目录结构
+## 今日验收（12-30）
 
-```text
-theme1-project/
-├── README.md                       # 项目说明与准入规则
-├── contracts/                      # API Contract 源文件（待补充）
-├── docs/
-│   ├── API_CONTRACT.md             # 接口契约整理（待补充）
-│   ├── ACCESS_POLICY.md            # 权限与共享规则
-│   ├── TEAM_PLAN.md                # 三人分工与每日安排（Theme 1）
-│   └── C_TASKS.md                  # C 今天 / 明天的任务清单与产出登记
-├── src/                            # 代码产出（C 的任务完成后放入）
-└── .github/
-    ├── CODEOWNERS                  # 全仓库需所有者审核
-    └── PULL_REQUEST_TEMPLATE.md    # PR 模板
-```
-
-## 任务看板
-
-- GitHub Projects 看板：https://github.com/users/Hans938/projects/1/views/1?system_template=team_planning
-- 可导入的待办清单：[docs/backlog-import.csv](docs/backlog-import.csv)（Projects → Add item → Import from CSV）
-
-## 待补充材料（阻塞项）
-
-- [ ] C 的工作内容与 API Contract 原文（ChatGPT 分享链接中的上传文件未能加载，工作区与现有仓库中也未找到）
-- [ ] 队友的 GitHub 用户名（由所有者审批后邀请）
-- [ ] 私有代码仓库（当前脚手架暂存在 `Hans938/claude-code` 的 `arena/c46d83f0-claude-code` 分支，该仓库为 Public，不满足仅所有者授权共享的要求）
-
-补齐后即可把 C 今天与明天的任务产出提交到对应目录，并按权限规则共享给队友。
+| 标准 | 状态 |
+| --- | --- |
+| 三人都能运行开发环境 | ✅ 一条命令 + 演示页零构建 |
+| GitHub Repository 可以正常使用 | ⚠️ Arena 授权未覆盖 FinFlow，待授权/手动上传 |
+| 前后端技术栈确定 | ✅ 提案见 docs/TECH_STACK.md（待三人确认） |
+| API 格式统一 | ✅ 契约 v0.1 + Schema + 13 项测试，验收样例逐字段一致 |
+| Theme 1 已提交 | ✅ 材料就绪 docs/ONE_PAGER.md（提交动作在 dashboard 由你执行） |

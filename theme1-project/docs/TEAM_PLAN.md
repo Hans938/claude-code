@@ -1,25 +1,24 @@
-# Theme 1 — 三人分工
+# 三人分工（Theme 1 · Bob-a-Thon BMAD 工作流）
 
-> 依据：ChatGPT 分享对话中「按照 Theme 1 来做，三个人分工：两人主要负责代码和 coding，一人负责整合和 one-pager 优化细化」。
-> 具体每日任务明细待原始资料（视频讲解内容 / 上传文件）补齐后细化。
+> 两人主要负责代码和 coding，一人负责整合和 one-pager 优化细化。
+> 建议直接使用仓库内 `.bob/skills/` 的四角色：`/bob-pm` → `/bob-architect` → `/bob-dev` → `/bob-qa`，产物落在 docs/。
 
-## 角色划分
+| 成员 | 角色 | 负责 | 每日产出 |
+| --- | --- | --- | --- |
+| C（coding） | Dev/契约 | API Contract、后端契约实现、风险模型 | backend/、contracts/、docs/API_CONTRACT.md |
+| coding 成员 2 | Dev | 前端/演示页对接契约、QA 复测 | demo/ 或 frontend/、review-notes.md |
+| 整合负责人 | PM/整合 | 整合两路代码、one-pager 优化细化、Theme 1 提交材料 | docs/ONE_PAGER.md、docs/requirements.md |
+| @Hans938 | Owner | 权限审批、最终审核、提交 | 全仓库 review |
 
-| 成员 | 主要职责 | 对应目录 |
-| --- | --- | --- |
-| C（coding） | 代码开发，含 API Contract 对接；今天与明天的任务产出放入本仓库 | `src/`、`contracts/` |
-| 另一位 coding 成员 | 代码开发 | `src/` |
-| 整合负责人 | 整合两路代码、优化细化 one-pager | `docs/`、`README.md` |
-| @Hans938 | 仓库所有者、权限审批与最终审核 | 全仓库 |
+## 每日节奏
 
-## 每日同步
+- 早上：对齐当天任务（看板 docs/backlog-import.csv → GitHub Projects）
+- 中间：coding 组各自实现，改契约先改文档；整合负责人同步 one-pager
+- 收工：更新 docs/C_TASKS.md 状态与验收对照；QA 记录 review-notes.md
 
-- 每天结束时更新各自任务状态与产出路径。
-- 整合负责人按天同步 one-pager 版本与待确认项。
-- 涉及接口变更时，先在 `docs/API_CONTRACT.md` 达成一致再改代码。
+## 今天（12-30）收工清单
 
-## 待细化
-
-- [ ] 补齐全员每日任务表（今天 / 明天）
-- [ ] 明确 one-pager 的目标格式与交付节点
-- [ ] 对齐 API Contract 版本与验收标准
+- [ ] C 确认 docs/API_CONTRACT.md 的 6 个对齐决策点
+- [ ] 三人确认 docs/TECH_STACK.md
+- [ ] FinFlow 仓库推送完成（当前阻塞：Arena 授权）
+- [ ] Theme 1 在 dashboard.ibmkh.tech 提交
