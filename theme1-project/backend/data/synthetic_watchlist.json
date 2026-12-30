@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "source": "本地合成数据（Scameter 风格的可疑指标库）",
+    "note": "⚠️ 全部记录为演示用合成数据，不代表香港警方 Scameter 或任何真实数据库；Scameter 无公开查询 API（见 docs/TECH_STACK.md 数据源策略）",
+    "generated_at": "2026-12-30"
+  },
+  "flagged_recipients": {
+    "scammer_666": { "category": "假冒卖家", "source_channel": "二手交易平台", "first_seen": "2026-11-02" },
+    "scammer_888": { "category": "虚假代购", "source_channel": "WhatsApp 群组", "first_seen": "2026-12-11" },
+    "impersonator_bank": { "category": "假冒银行客服", "source_channel": "SMS", "first_seen": "2026-12-20" }
+  },
+  "flagged_phones": {
+    "+85259871234": { "category": "假冒客服来电", "source_channel": "语音/WhatsApp" },
+    "+85266450021": { "category": "钓鱼短信发送号码", "source_channel": "SMS" }
+  },
+  "flagged_urls": {
+    "secure-fps-pay.com": { "category": "假冒 FPS 充值网站", "source_channel": "聊天记录链接" },
+    "octopus-refund.online": { "category": "假冒八达通退款页", "source_channel": "SMS 链接" }
+  }
+}

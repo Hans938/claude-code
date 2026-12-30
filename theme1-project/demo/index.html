@@ -36,6 +36,14 @@
   .opt b { color:var(--acc); }
   .muted { color:var(--sub); font-size:12px; }
   .err { display:none; background:#2a1518; border:1px solid var(--high); color:#ffb4ae; border-radius:8px; padding:10px 12px; font-size:13px; margin-top:12px; }
+  .srcbar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; font-size:12px; }
+  .srcbar .src { background:var(--card); border:1px solid var(--line); border-radius:99px; padding:4px 12px; color:var(--sub); }
+  .srcbar .real { border-color:var(--low); color:#a9dfbf; }
+  .srcbar .syn { border-color:#6a5acd; color:#b9b0f5; }
+  .factors a { color:#7fb0ff; text-decoration:none; }
+  .guard { margin:10px 0 4px; font-size:13px; color:var(--sub); display:flex; gap:8px; align-items:flex-start; }
+  .guard input { width:auto; margin-top:3px; }
+  .postdec { margin-top:10px; padding:10px 12px; border-radius:8px; background:#1a1d27; border:1px dashed var(--line); font-size:13px; color:var(--sub); display:none; }
   .decision { margin-top:12px; padding:10px 12px; border-radius:8px; background:#12211a; border:1px solid var(--low); font-size:13px; display:none; }
   .placeholder { color:var(--sub); text-align:center; padding:36px 0; font-size:14px; }
   code { background:#0f1117; border:1px solid var(--line); border-radius:4px; padding:1px 6px; font-size:12px; }
@@ -48,6 +56,8 @@
     <small>Theme 1 · NexGen of Banking</small>
   </header>
   <p class="sub">用户要做的决定：<b>这笔钱直接转，还是用保护方式转？</b> —— 输入转账信息，获得风险提示与保护选项（契约 v0.1，演示桩引擎）。</p>
+
+  <div class="srcbar" id="srcbar">数据源加载中…</div>
 
   <div class="grid">
     <section class="card">
@@ -83,6 +93,30 @@ const ACTION = { DIRECT_TRANSFER:'直接转账', MICRO_ESCROW:'微托管', REVER
 function showErr(msg){ const e=document.getElementById('err'); e.style.display='block';
   e.innerHTML = '<b>请求被拒绝：</b>' + msg; }
 
+async function loadSources(){
+  try {
+    const r = await fetch('/api/v1/data/scam-alerts');
+    const d = await r.json();
+    const hk = d.sources.hkma_scam_alert;
+    const syn = d.sources.synthetic_watchlist;
+    const latest = d.latest_alerts && d.latest_alerts[0];
+    document.getElementById('srcbar').innerHTML =
+      '<span class="src real">🟢 真实数据：HKMA Scam Alert 官方 API 快照 · ' + hk.records +
+        ' 条 · 截至 ' + hk.snapshot_fetched_at + (latest ? ' · 最近：' + latest.date : '') + '</span>' +
+      '<span class="src syn">🟣 合成数据：Scameter 式本地指标库 · ' + syn.recipients + ' 收款人 / ' +
+        syn.phones + ' 电话 / ' + syn.urls + ' 网址（非警方数据）</span>';
+  } catch(e) {
+    document.getElementById('srcbar').textContent = '数据源状态加载失败（后端未启动？）';
+  }
+}
+
+function frictionFor(level){
+  // 分层防打扰（核心问题 2）：低风险不打扰，中风险默认推荐，高风险强制确认
+  if (level === 'LOW') return 'none';
+  if (level === 'MEDIUM') return 'confirm';
+  return 'guard';
+}
+
 async function assess(){
   const btn = document.getElementById('go');
   const err = document.getElementById('err');
@@ -114,11 +148,17 @@ async function assess(){
 
 function render(d){
   const lv = LEVEL[d.risk_level] || LEVEL.MEDIUM;
+  const guard = frictionFor(d.risk_level);
   const opts = d.protection_options.map(o =>
     '<label class="opt' + (o===d.recommended_action?' rec':'') + '">' +
     '<input type="radio" name="opt" value="'+o+'" '+(o===d.recommended_action?'checked':'')+'>' +
     '<span>' + (ACTION[o]||o) + ' ('+o+')' + (o===d.recommended_action?' <b>← 推荐</b>':'') + '</span></label>'
   ).join('');
+  const factorHtml = d.risk_factors.map(f => {
+    const m = f.match(/entity in HKMA scam alert \((\d{2}\/\d{2}\/\d{4})\)$/);
+    return '<li>⚠️ ' + (m ? f.replace(/ \((\d{2}\/\d{2}\/\d{4})\)$/,
+      ' <a href="https://www.hkma.gov.hk/eng/news-and-media/scam-alert/" target="_blank">HKMA 官方警示 ↗</a>') : f) + '</li>';
+  }).join('');
   document.getElementById('result').innerHTML =
     '<div style="display:flex;align-items:center;gap:14px">' +
       '<div class="score" style="color:'+lv.c+'">'+d.risk_score+'</div>' +
@@ -126,11 +166,25 @@ function render(d){
       '<div class="muted" style="margin-top:4px">风险分 0–100</div></div>' +
     '</div>' +
     '<h2 style="margin:14px 0 0">风险因素</h2>' +
-    (d.risk_factors.length ? '<ul class="factors">'+d.risk_factors.map(f=>'<li>⚠️ '+f+'</li>').join('')+'</ul>'
+    (d.risk_factors.length ? '<ul class="factors">'+factorHtml+'</ul>'
                            : '<p class="muted" style="margin:8px 0">未发现风险信号</p>') +
     '<h2>③ 你的决定（用户决策点）</h2>' + opts +
-    '<button onclick="decide()">确认选择</button>' +
-    '<div class="decision" id="decision"></div>';
+    (guard === 'guard'
+      ? '<label class="guard"><input type="checkbox" id="guardbox"> ' +
+        '我已了解风险：' + d.risk_level + ' 级（' + d.risk_score + ' 分），' +
+        (d.risk_factors[0] ? '主要信号「' + d.risk_factors[0] + '」' : '') + '，仍要继续</label>'
+      : '') +
+    '<button id="confirmbtn" onclick="decide()">' +
+      (guard === 'none' ? '确认转账（低风险，无需额外确认）' : '确认选择') + '</button>' +
+    '<div class="decision" id="decision"></div>' +
+    '<div class="postdec" id="postdec"></div>';
+  if (guard === 'guard') {
+    const chk = document.getElementById('guardbox');
+    document.getElementById('confirmbtn').disabled = true;
+    chk.addEventListener('change', () => {
+      document.getElementById('confirmbtn').disabled = !chk.checked;
+    });
+  }
 }
 
 function decide(){
@@ -140,7 +194,20 @@ function decide(){
   box.style.display = 'block';
   box.textContent = '✅ 已选择：' + (ACTION[sel.value]||sel.value) + '（' + sel.value +
     '）。演示环境仅记录在页面；提交版将把决定写回订单流程。';
+  // 转账后保护（核心问题 3）：托管/可逆清算附带 24h 逆转窗口（模拟）
+  const post = document.getElementById('postdec');
+  if (sel.value === 'MICRO_ESCROW') {
+    post.style.display = 'block';
+    post.textContent = '🛡 微托管已开启（模拟）：款项暂存，确认收货后放款；24 小时内未确认将自动进入争议流程。';
+  } else if (sel.value === 'REVERSIBLE_CLEARING') {
+    post.style.display = 'block';
+    post.textContent = '🛡 可逆清算已开启（模拟）：24 小时冷静期内可一键发起逆转；资金暂不清算至对方可用余额。';
+  } else {
+    post.style.display = 'none';
+  }
 }
+
+loadSources();
 </script>
 </body>
 </html>

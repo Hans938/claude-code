@@ -1,10 +1,12 @@
 Title,Body,Status
 "C-1 确认 API Contract v0.1 的 6 个对齐决策点","C 确认端点路径、scenario 枚举、risk_level 阈值、错误信封、amount/currency、演示桩规则 → 定稿 v1.0。",Ready
 "C-5 契约定稿 v1.0 并通知前后端","吸收 C-1 对齐结果，更新 docs/API_CONTRACT.md + contracts/api-contract.schema.json，前后端同步。",Backlog
-"C-6 演示桩替换为真实风险模型","替换 backend/risk_engine.py 打分规则，契约字段不变，13 项测试保持通过。",Backlog
+"C-6 演示桩替换为真实风险模型","替换 backend/risk_engine.py 打分规则，契约字段不变，19 项测试保持通过。",Backlog
 "C-7 前端按契约定稿对接","React+Vite 迁移或继续零构建（待技术栈确认），对接统一错误信封 R6。",Backlog
-"B4 QA 证据 review-notes.md","按规则 R1–R8 记录输入/预期/观察，含失败用例 amount=-5 复测。",Backlog
+"C-10 HKMA 快照定期刷新策略","评审前在联网环境 HKMA_LIVE=1 刷新快照；考虑 GitHub Actions 定时刷新（可选拓展）。",Backlog
+"B4 QA 证据 review-notes.md","按规则 R1–R14 记录输入/预期/观察，含失败用例 amount=-5 复测、HKMA 因素误报检查。",Backlog
 "推送脚手架到 Bob_Hans_FinFlow","Arena 授权覆盖 FinFlow 后推送；或用 finflow-handoff.zip 手动上传。阻塞当天验收『GitHub Repository 可以正常使用』。",Ready
 "队友协作授权","@Hans938 在 Settings → Collaborators 邀请队友；确认仓库为 Private。见 docs/ACCESS_POLICY.md。",Ready
-"Theme 1 提交 dashboard.ibmkh.tech","材料：docs/ONE_PAGER.md。提交动作由 @Hans938 执行。",Ready
+"Theme 1 提交 dashboard.ibmkh.tech","材料：docs/ONE_PAGER.md（v0.2，含三个核心问题与数据方案）。提交动作由 @Hans938 执行。",Ready
 "one-pager 优化细化","整合负责人每天细化 docs/ONE_PAGER.md：补访谈、截图、演示脚本。",Backlog
+"用户访谈验证最冒险假设","按 docs/requirements.md 的中立提问访谈 2–3 名目标用户，更新 one-pager。",Backlog

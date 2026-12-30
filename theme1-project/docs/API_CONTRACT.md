@@ -10,6 +10,13 @@
 | --- | --- | --- | --- |
 | GET | `/api/v1/health` | 健康检查 | 提案（C 确认路径） |
 | POST | `/api/v1/risk/assess` | 提交转账上下文，返回风险评估与保护选项 | 提案（C 确认路径；请求/响应结构来自 C） |
+| GET | `/api/v1/data/scam-alerts` | 数据源状态 + 最新 HKMA 官方警示列表（演示页数据源面板用） | 新增提案（不影响 assess 契约） |
+
+## 数据层（2026-12-30 接入，团队已定混合方案）
+
+- **真实公开警示数据**：HKMA Open API「Scam Alert」（免注册官方 JSON API）。沙盒离线用快照 `backend/data/hkma_scam_alerts_en.json`（100 条，抓取于 2026-12-30）；联网环境设 `HKMA_LIVE=1` 可刷新，失败自动回退快照。
+- **本地合成数据**：Scameter 式可疑指标库 + 已知收款人白名单（`backend/data/*.json`，全部标注 SYNTHETIC；**不声称连接警方数据库**）。
+- **契约影响：无**。响应结构不变，`risk_factors` 文案更丰富（新增「收款人命中本地指标库（合成）」「聊天实体命中 HKMA 官方警示」等），验收样例仍逐字段一致（测试锁定）。
 
 ## POST /api/v1/risk/assess
 

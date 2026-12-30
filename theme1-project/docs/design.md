@@ -6,12 +6,16 @@
 ## 已定方案（今天）
 
 ```
-浏览器 demo/index.html  ──POST /api/v1/risk/assess──▶  FastAPI backend/main.py
-        ▲ 零构建静态页（同源挂载 /）                        └─ risk_engine.py 演示桩
+浏览器 demo/index.html ──POST /api/v1/risk/assess──▶ FastAPI backend/main.py
+        ▲ 零构建静态页（同源挂载 /）                      └─ risk_engine.py
+                                                        └─ hkma_client.py（数据层）
+                                                             ├─ data/hkma_scam_alerts_en.json   真实 HKMA 快照（100 条）
+                                                             ├─ data/synthetic_watchlist.json   合成指标库
+                                                             └─ data/known_recipients.json      合成白名单
 ```
 
 - **前后端接口唯一来源**：`docs/API_CONTRACT.md` + `contracts/api-contract.schema.json`；两条实现各自独立，互不读对方代码。
-- **谁拥有数据**：风险评估状态由后端计算（无库、无持久化，纯函数）；前端只渲染。
+- **谁拥有数据**：风险评估状态由后端计算（无库、无持久化，纯函数）；警示数据快照随仓库分发，`HKMA_LIVE=1` 时在线刷新，失败回退快照（演示永不中断）。
 - **校验**：字段级校验在前后端各做一次；后端是权威（前端只做提示）。
 - **错误路径**：后端统一 400 信封（R6）→ 前端 `showErr()` 展示；网络失败 → R8。
 
@@ -19,6 +23,20 @@
 
 - `POST /api/v1/risk/assess`：契约 v0.1（见 docs/API_CONTRACT.md）
 - `GET /api/v1/health`：`{status, service, api_version}`
+- `GET /api/v1/data/scam-alerts`：数据源状态 + 最新官方警示（演示页面板）
+
+## 演示打分桩（T2，待 C 替换真实模型）
+
+基分 marketplace=30；指标库命中 +40（合成）；未知收款人 +22；催促词 +16；
+聊天实体命中 HKMA 官方警示 +14；未知收款人且金额 ≥5000 再 +12；封顶 100。
+因素按权重降序输出。**验收样例**：30+22+16 = 68 → MEDIUM → 与 C 样例逐字段一致（测试锁定）。
+
+## 分层摩擦（R11，前端实现）
+
+- LOW → 一键确认（按钮注明无需额外确认）
+- MEDIUM → 默认选中推荐 + 确认
+- HIGH / CRITICAL → 按钮禁用，须勾选「我已了解风险」
+- R12：停用词（bank/website 等通用词）不触发官方警示因素，测试锁定
 
 ## 演示打分桩（T2，待 C 替换真实模型）
 

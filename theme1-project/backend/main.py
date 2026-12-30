@@ -64,6 +64,18 @@ def health() -> dict:
     return {"status": "ok", "service": "finflow-backend", "api_version": API_VERSION}
 
 
+@app.get("/api/v1/data/scam-alerts")
+def scam_alerts() -> dict:
+    """数据源状态与最新警示（真实 HKMA 快照 + 合成库，供演示页数据源面板）。"""
+    from hkma_client import data_sources_status, load_hkma_alerts
+
+    status = data_sources_status()
+    return {
+        "sources": status,
+        "latest_alerts": load_hkma_alerts()["records"][:10],
+    }
+
+
 @app.post("/api/v1/risk/assess")
 def risk_assess(req: AssessRequest) -> dict:
     return assess(req.amount, req.recipient_id, req.chat_message, req.scenario)

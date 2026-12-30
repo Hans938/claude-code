@@ -1,0 +1,513 @@
+{
+ "meta": {
+  "source": "HKMA Open API — Scam Alert (official, no registration required)",
+  "endpoint": "https://api.hkma.gov.hk/public/scam-alert?lang=en&offset=0&pageSize=100",
+  "lang": "en",
+  "records": 100,
+  "snapshot_fetched_at": "2026-12-30",
+  "live_refresh": "sandbox egress blocked; set HKMA_LIVE=1 in an unrestricted network to refresh",
+  "license_note": "Use subject to HKMA website Terms and Conditions"
+ },
+ "records": [
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/12/20261224-3/",
+   "date": "24/12/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/12/20261223-4/",
+   "date": "23/12/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/12/20261223-3/",
+   "date": "23/12/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/12/20261222-4/",
+   "date": "22/12/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/12/20261222-3/",
+   "date": "22/12/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/12/20261215-3/",
+   "date": "15/12/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/12/20261211-4/",
+   "date": "11/12/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/12/20261211-3/",
+   "date": "11/12/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/12/20261210-3/",
+   "date": "10/12/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/12/20261209-3/",
+   "date": "09/12/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/12/20261208-4/",
+   "date": "08/12/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/12/20261208-3/",
+   "date": "08/12/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/12/20261201-3/",
+   "date": "01/12/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261126-3/",
+   "date": "26/11/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261124-3/",
+   "date": "24/11/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261123-4/",
+   "date": "23/11/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261123-3/",
+   "date": "23/11/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261120-3/",
+   "date": "20/11/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261119-3/",
+   "date": "19/11/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261118-3/",
+   "date": "18/11/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent websites",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261117-4/",
+   "date": "17/11/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261117-3/",
+   "date": "17/11/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent websites",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261116-4/",
+   "date": "16/11/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261116-3/",
+   "date": "16/11/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent websites",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261113-3/",
+   "date": "13/11/2026"
+  },
+  {
+   "title": "Beware of scam posing as Money Safe",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261111-3/",
+   "date": "11/11/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261110-3/",
+   "date": "10/11/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261109-4/",
+   "date": "09/11/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261109-3/",
+   "date": "09/11/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261106-3/",
+   "date": "06/11/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261105-3/",
+   "date": "05/11/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261103-4/",
+   "date": "03/11/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261103-3/",
+   "date": "03/11/2026"
+  },
+  {
+   "title": "Website Alert – fraudulent websites related to Octopus Cards Limited",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261102-4/",
+   "date": "02/11/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/11/20261102-3/",
+   "date": "02/11/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent websites",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261030-5/",
+   "date": "30/10/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261030-4/",
+   "date": "30/10/2026"
+  },
+  {
+   "title": "Instant Message Alert – Phishing instant messages related to PayPal Hong Kong Limited",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261030-3/",
+   "date": "30/10/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261029-3/",
+   "date": "29/10/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent websites",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261028-4/",
+   "date": "28/10/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261028-3/",
+   "date": "28/10/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261027-3/",
+   "date": "27/10/2026"
+  },
+  {
+   "title": "Fraudulent loan scheme purported to be related to HKMA's e-HKD",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261026-5/",
+   "date": "26/10/2026"
+  },
+  {
+   "title": "Website Alert – fraudulent website related to Octopus Cards Limited",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261026-4/",
+   "date": "26/10/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261026-3/",
+   "date": "26/10/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261023-3/",
+   "date": "23/10/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent websites",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261022-4/",
+   "date": "22/10/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261022-3/",
+   "date": "22/10/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261021-3/",
+   "date": "21/10/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent websites",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261020-4/",
+   "date": "20/10/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261020-3/",
+   "date": "20/10/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261016-3/",
+   "date": "16/10/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261015-3/",
+   "date": "15/10/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261014-4/",
+   "date": "14/10/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261014-3/",
+   "date": "14/10/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261012-4/",
+   "date": "12/10/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261012-3/",
+   "date": "12/10/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent websites",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261009-3/",
+   "date": "09/10/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent websites",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261008-4/",
+   "date": "08/10/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261008-3/",
+   "date": "08/10/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261007-4/",
+   "date": "07/10/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261007-3/",
+   "date": "07/10/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261006-3/",
+   "date": "06/10/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261005-3/",
+   "date": "05/10/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/scam-alert/2026/10/20261002-3/",
+   "date": "02/10/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260930-10/",
+   "date": "30/09/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260930-5/",
+   "date": "30/09/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260929-4/",
+   "date": "29/09/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260928-4/",
+   "date": "28/09/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260928-3/",
+   "date": "28/09/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260925-3/",
+   "date": "25/09/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent websites",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260924-7/",
+   "date": "24/09/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260924-6/",
+   "date": "24/09/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260923-5/",
+   "date": "23/09/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent websites",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260922-4/",
+   "date": "22/09/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260922-3/",
+   "date": "22/09/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260917-4/",
+   "date": "17/09/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260916-4/",
+   "date": "16/09/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260916-3/",
+   "date": "16/09/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260915-4/",
+   "date": "15/09/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent websites",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260914-4/",
+   "date": "14/09/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent websites",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260911-4/",
+   "date": "11/09/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260910-4/",
+   "date": "10/09/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260910-3/",
+   "date": "10/09/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent websites",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260909-5/",
+   "date": "09/09/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260909-4/",
+   "date": "09/09/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260908-4/",
+   "date": "08/09/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260907-5/",
+   "date": "07/09/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260907-4/",
+   "date": "07/09/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260904-5/",
+   "date": "04/09/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260904-3/",
+   "date": "04/09/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260903-3/",
+   "date": "03/09/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent websites",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260901-5/",
+   "date": "01/09/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260901-4/",
+   "date": "01/09/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/08/20260831-8/",
+   "date": "31/08/2026"
+  },
+  {
+   "title": "Scam alert related to banks",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/08/20260831-7/",
+   "date": "31/08/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/08/20260824-4/",
+   "date": "24/08/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/08/20260820-4/",
+   "date": "20/08/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/08/20260819-4/",
+   "date": "19/08/2026"
+  },
+  {
+   "title": "HKICL alerts public of fraudulent website",
+   "link": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/08/20260819-3/",
+   "date": "19/08/2026"
+  }
+ ]
+}

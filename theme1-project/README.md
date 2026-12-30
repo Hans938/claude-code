@@ -13,9 +13,9 @@ pip install -r requirements.txt
 uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 
 # 2) 浏览器打开 http://localhost:8000 —— 演示页已预填 C 的验收样例
-# 3) 契约测试（13 项）
+# 3) 契约测试（19 项）
 pip install -r requirements-dev.txt
-PYTHONPATH=. pytest tests/ -q     # 13 passed
+PYTHONPATH=. pytest tests/ -q     # 19 passed
 ```
 
 ## 仓库结构
@@ -25,8 +25,10 @@ PYTHONPATH=. pytest tests/ -q     # 13 passed
 ├── backend/                         # FastAPI 实现（契约 v0.1 参考实现）
 │   ├── main.py                      # 端点 + 统一错误信封
 │   ├── risk_engine.py               # 演示打分桩（C 明天替换真实模型）
+│   ├── hkma_client.py               # 数据层：HKMA 真实警示快照 + 合成指标库
+│   ├── data/                        # hkma_scam_alerts_en.json（真实快照 100 条）+ 合成数据
 │   ├── requirements*.txt
-│   └── tests/test_api.py            # 13 项契约测试（验收样例逐字段锁定）
+│   └── tests/test_api.py            # 19 项契约测试（验收样例逐字段锁定）
 ├── demo/index.html                  # 零构建演示页（用户决策点交互）
 ├── contracts/api-contract.schema.json   # JSON Schema（机器可读契约）
 ├── docs/
@@ -54,5 +56,5 @@ PYTHONPATH=. pytest tests/ -q     # 13 passed
 | 三人都能运行开发环境 | ✅ 一条命令 + 演示页零构建 |
 | GitHub Repository 可以正常使用 | ⚠️ Arena 授权未覆盖 FinFlow，待授权/手动上传 |
 | 前后端技术栈确定 | ✅ 提案见 docs/TECH_STACK.md（待三人确认） |
-| API 格式统一 | ✅ 契约 v0.1 + Schema + 13 项测试，验收样例逐字段一致 |
+| API 格式统一 | ✅ 契约 v0.1 + Schema + 19 项测试，验收样例逐字段一致 |
 | Theme 1 已提交 | ✅ 材料就绪 docs/ONE_PAGER.md（提交动作在 dashboard 由你执行） |

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "source": "本地合成数据 — 已知收款人白名单（演示）",
+    "note": "真实系统中应来自用户通讯录 / 收款历史 / 银行账户名册"
+  },
+  "known_recipients": ["known_001", "friend_001", "seller_verified_001", "mom_001", "classmate_007"]
+}

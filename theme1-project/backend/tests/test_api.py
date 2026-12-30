@@ -103,3 +103,68 @@ def test_demo_page_served():
     r = client.get("/")
     assert r.status_code == 200
     assert "FinFlow" in r.text
+
+
+def test_watchlist_recipient_hits_critical():
+    """本地合成指标库命中的收款人 → 高分 + 专属因素（合成数据，明确标注）。"""
+    r = client.post("/api/v1/risk/assess", json={
+        "amount": 300, "recipient_id": "scammer_666",
+        "chat_message": None, "scenario": "marketplace",
+    })
+    body = r.json()
+    assert body["risk_level"] == "CRITICAL"
+    assert any("local watchlist" in f and "synthetic" in f for f in body["risk_factors"])
+    assert body["recommended_action"] == "REVERSIBLE_CLEARING"
+
+
+def test_chat_entity_matches_real_hkma_alert():
+    """聊天提到出现在 HKMA 官方警示中的实体（如 PayPal）→ 真实数据因素。"""
+    r = client.post("/api/v1/risk/assess", json={
+        "amount": 100, "recipient_id": "known_001",
+        "chat_message": "pay through the PayPal link i sent", "scenario": "marketplace",
+    })
+    body = r.json()
+    hk = [f for f in body["risk_factors"] if "HKMA scam alert" in f]
+    assert hk and "PayPal" in hk[0]
+    assert body["recommended_action"] in body["protection_options"]
+
+
+def test_hkma_generic_words_do_not_match():
+    """停用词不产生误报：普通聊天提到 bank/website 不触发 HKMA 因素（核心问题 2）。"""
+    r = client.post("/api/v1/risk/assess", json={
+        "amount": 100, "recipient_id": "known_001",
+        "chat_message": "checking my bank website first, looks safe", "scenario": "marketplace",
+    })
+    body = r.json()
+    assert not any("HKMA scam alert" in f for f in body["risk_factors"])
+    assert body["risk_factors"] == []
+
+
+def test_factor_ordering_by_weight():
+    """因素按影响降序：指标库 > 未知收款人 > 催促 > HKMA > 大额。"""
+    r = client.post("/api/v1/risk/assess", json={
+        "amount": 9000, "recipient_id": "scammer_888",
+        "chat_message": "send paypal now", "scenario": "marketplace",
+    })
+    factors = r.json()["risk_factors"]
+    assert factors[0].startswith("Recipient flagged")
+    assert factors[1] == "Unknown recipient"
+    assert factors[2] == "Urgent payment request"
+    assert "HKMA" in factors[3]
+
+
+def test_data_sources_endpoint():
+    r = client.get("/api/v1/data/scam-alerts")
+    assert r.status_code == 200
+    body = r.json()
+    hk = body["sources"]["hkma_scam_alert"]
+    assert hk["records"] >= 50
+    assert hk["snapshot_fetched_at"] == "2026-12-30"
+    assert body["sources"]["synthetic_watchlist"]["recipients"] >= 1
+    assert len(body["latest_alerts"]) >= 5
+
+
+def test_canonical_example_still_exact_after_data_layer():
+    """接入数据层后，C 的验收样例仍逐字段一致（契约不破坏）。"""
+    r = client.post("/api/v1/risk/assess", json=C_EXAMPLE_REQUEST)
+    assert r.json() == C_EXAMPLE_RESPONSE
