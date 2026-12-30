@@ -1,0 +1,11 @@
+# 本地环境与敏感文件
+.env
+.env.*
+*.local
+*.pem
+*.key
+.DS_Store
+__pycache__/
+node_modules/
+dist/
+build/
