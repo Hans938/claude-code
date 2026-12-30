@@ -1,0 +1,9 @@
+Title,Body,Status
+"C-1 今日任务（2026-12-30，待补充）","负责人：C。任务内容待 C 提供；完成后代码放入 src/，接口契约放入 contracts/，并更新 docs/C_TASKS.md。提交信息注明 C-1，PR 由 @Hans938 审核。",Backlog
+"C-2 今日任务（2026-12-30，待补充）","负责人：C。任务内容待 C 提供；完成后产出放入本仓库并更新 docs/C_TASKS.md。PR 由 @Hans938 审核。",Backlog
+"C-3 明日任务（2026-12-31，待补充）","负责人：C。任务内容待 C 提供；完成后产出放入本仓库并更新 docs/C_TASKS.md。PR 由 @Hans938 审核。",Backlog
+"C-4 明日任务（2026-12-31，待补充）","负责人：C。任务内容待 C 提供；完成后产出放入本仓库并更新 docs/C_TASKS.md。PR 由 @Hans938 审核。",Backlog
+"接入 C 的工作与 API Contract","获取 ChatGPT 分享中上传的 C 的工作和 API Contract 原文（分享页文件未能加载），将契约放入 contracts/、整理到 docs/API_CONTRACT.md，并与 C 和整合负责人对齐字段、错误码与版本。",Ready
+"建立私有仓库与权限审批","创建/确认私有仓库供团队协作；仅 @Hans938 可邀请队友，启用 .github/CODEOWNERS（* @Hans938）与分支保护；队友用户名待提供。详见 docs/ACCESS_POLICY.md。",Ready
+"补齐 Theme 1 三人每日分工明细","基于视频讲解内容与 Theme 1 细化三人每日任务：两人负责 coding，一人负责整合与 one-pager 优化细化。详见 docs/TEAM_PLAN.md。",Backlog
+"整合代码与 one-pager 细化","整合两路 coding 产出，持续优化并细化 one-pager；接口变更先在 docs/API_CONTRACT.md 确认。",Backlog

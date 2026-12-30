@@ -35,10 +35,15 @@ theme1-project/
     └── PULL_REQUEST_TEMPLATE.md    # PR 模板
 ```
 
+## 任务看板
+
+- GitHub Projects 看板：https://github.com/users/Hans938/projects/1/views/1?system_template=team_planning
+- 可导入的待办清单：[docs/backlog-import.csv](docs/backlog-import.csv)（Projects → Add item → Import from CSV）
+
 ## 待补充材料（阻塞项）
 
 - [ ] C 的工作内容与 API Contract 原文（ChatGPT 分享链接中的上传文件未能加载，工作区与现有仓库中也未找到）
 - [ ] 队友的 GitHub 用户名（由所有者审批后邀请）
-- [ ] 目标仓库名称（当前暂定 `theme1-project`）
+- [ ] 私有代码仓库（当前脚手架暂存在 `Hans938/claude-code` 的 `arena/c46d83f0-claude-code` 分支，该仓库为 Public，不满足仅所有者授权共享的要求）
 
 补齐后即可把 C 今天与明天的任务产出提交到对应目录，并按权限规则共享给队友。
