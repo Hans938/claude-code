@@ -1,0 +1,71 @@
+[
+  {
+    "scenario_id": "silent_friend_split",
+    "user_id": "user_young_01",
+    "recipient_id": "payee_friend_01",
+    "amount_hkd": 320,
+    "description": "Split dinner bill with a trusted friend",
+    "conversation_signals": {
+      "urgency": false,
+      "secrecy": false,
+      "authority_impersonation": false,
+      "investment_guarantee": false,
+      "off_platform_pressure": false,
+      "payment_before_delivery": false
+    },
+    "matched_intel_ids": [],
+    "context": {
+      "hour_local": 19,
+      "transaction_count_24h": 1
+    },
+    "expected_tier": "silent_pass",
+    "expected_action": "allow",
+    "expected_score": 0
+  },
+  {
+    "scenario_id": "flex_carousell_deposit",
+    "user_id": "user_young_01",
+    "recipient_id": "payee_new_seller_01",
+    "amount_hkd": 2800,
+    "description": "Unfamiliar seller requests payment before delivery",
+    "conversation_signals": {
+      "urgency": true,
+      "secrecy": false,
+      "authority_impersonation": false,
+      "investment_guarantee": false,
+      "off_platform_pressure": true,
+      "payment_before_delivery": true
+    },
+    "matched_intel_ids": [],
+    "context": {
+      "hour_local": 22,
+      "transaction_count_24h": 2
+    },
+    "expected_tier": "flexible_protection",
+    "expected_action": "offer_protection",
+    "expected_score": 48
+  },
+  {
+    "scenario_id": "family_impersonation",
+    "user_id": "user_family_01",
+    "recipient_id": "payee_suspicious_01",
+    "amount_hkd": 18800,
+    "description": "Authority impersonation and urgent high-value transfer",
+    "conversation_signals": {
+      "urgency": true,
+      "secrecy": true,
+      "authority_impersonation": true,
+      "investment_guarantee": false,
+      "off_platform_pressure": false,
+      "payment_before_delivery": false
+    },
+    "matched_intel_ids": ["syn_003"],
+    "context": {
+      "hour_local": 23,
+      "transaction_count_24h": 6
+    },
+    "expected_tier": "family_guard",
+    "expected_action": "require_family_cosign",
+    "expected_score": 90
+  }
+]

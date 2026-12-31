@@ -1,0 +1,30 @@
+[
+  {
+    "recipient_id": "payee_friend_01",
+    "display_name": "Daniel (Demo)",
+    "relationship": "friend",
+    "is_trusted": true,
+    "synthetic_risk_match": false
+  },
+  {
+    "recipient_id": "payee_new_seller_01",
+    "display_name": "Carousell Seller (Demo)",
+    "relationship": "marketplace_seller",
+    "is_trusted": false,
+    "synthetic_risk_match": false
+  },
+  {
+    "recipient_id": "payee_suspicious_01",
+    "display_name": "Unknown Recipient (Demo)",
+    "relationship": "unknown",
+    "is_trusted": false,
+    "synthetic_risk_match": true
+  },
+  {
+    "recipient_id": "payee_grocery_01",
+    "display_name": "Local Grocery Store (Demo)",
+    "relationship": "merchant",
+    "is_trusted": true,
+    "synthetic_risk_match": false
+  }
+]

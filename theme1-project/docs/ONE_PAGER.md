@@ -1,5 +1,7 @@
 # FinFlow · One-Pager（Theme 1: NexGen of Banking）— v0.2
 
+> ⚠️ **最新版 one-pager（v0.3，FPS Shield）见 [`fps-shield/PROJECT_SUMMARY.md`](../../fps-shield/PROJECT_SUMMARY.md)** —— 含 C 要求的两处表述修正。本 v0.2 为历史版本。
+
 > 整合负责人按天细化；2026-12-30 加入团队定义的三个核心问题与混合数据方案。
 
 ## 用户要做的决定（先回答这个）

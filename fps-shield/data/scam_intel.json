@@ -1,0 +1,28 @@
+{
+  "dataset_name": "FPS Shield Synthetic Scam Indicators",
+  "provenance": "synthetic_demo_only",
+  "warning": "This is fictional test data, not official HKMA, Police or Scameter intelligence.",
+  "records": [
+    {
+      "indicator_id": "syn_001",
+      "indicator_type": "recipient_alias",
+      "indicator_value": "seller_demo_77",
+      "risk_tag": "deposit_before_delivery",
+      "source": "synthetic_fixture"
+    },
+    {
+      "indicator_id": "syn_002",
+      "indicator_type": "message_pattern",
+      "indicator_value": "move_to_private_chat_and_pay_now",
+      "risk_tag": "off_platform_pressure",
+      "source": "synthetic_fixture"
+    },
+    {
+      "indicator_id": "syn_003",
+      "indicator_type": "message_pattern",
+      "indicator_value": "claim_authority_and_keep_secret",
+      "risk_tag": "authority_impersonation",
+      "source": "synthetic_fixture"
+    }
+  ]
+}

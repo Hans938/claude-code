@@ -1,0 +1,39 @@
+[
+  {
+    "user_id": "user_young_01",
+    "persona": "young_digital_shopper",
+    "display_name": "Alex (Demo)",
+    "typical_payment_hkd": 650,
+    "usual_active_hours": [8, 23],
+    "trusted_payee_ids": [
+      "payee_friend_01",
+      "payee_shop_01"
+    ],
+    "avg_daily_payment_count": 3
+  },
+  {
+    "user_id": "user_professional_01",
+    "persona": "busy_professional",
+    "display_name": "Jamie (Demo)",
+    "typical_payment_hkd": 1800,
+    "usual_active_hours": [7, 22],
+    "trusted_payee_ids": [
+      "payee_landlord_01",
+      "payee_friend_02",
+      "payee_utility_01"
+    ],
+    "avg_daily_payment_count": 7
+  },
+  {
+    "user_id": "user_family_01",
+    "persona": "family_user",
+    "display_name": "Morgan (Demo)",
+    "typical_payment_hkd": 420,
+    "usual_active_hours": [7, 21],
+    "trusted_payee_ids": [
+      "payee_grocery_01",
+      "payee_family_01"
+    ],
+    "avg_daily_payment_count": 2
+  }
+]

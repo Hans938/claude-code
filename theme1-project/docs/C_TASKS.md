@@ -1,5 +1,7 @@
 # C 的任务与产出登记
 
+> ⚠️ **C 线 Day 1（FPS Shield）交付已落库 `fps-shield/`**：C1–C8 全部完成 + Prompt 1/2 审查已执行（见 `fps-shield/docs/BOB_REVIEW_PROMPT1_2.md`，7 个开放问题待 C 确认）。下表保留 v0.1 阶段记录。
+
 > 规则：C 今天（2026-12-30）和明天（2026-12-31）的任务完成后，产出统一放入本仓库，代码放 `backend/`、`frontend/`，契约放 `contracts/`，说明放 `docs/`。
 
 ## 今天 — 2026-12-30（验收标准：见下）

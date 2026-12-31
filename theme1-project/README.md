@@ -1,5 +1,8 @@
 # FinFlow · 付款风险助手 — Bob-a-Thon Theme 1（NexGen of Banking）
 
+> ⚠️ **2026-12-30 起项目升级为 FPS Shield**（C 线 Day 1 权威方案）：产品定义、契约 v0.2、数据文件与执行计划已迁移至 **[`fps-shield/`](../fps-shield/README.md)** —— A/B 请以 `fps-shield/docs/API_CONTRACT.md` 为唯一契约来源。
+> 本目录保留为 **v0.1 参考实现**（FastAPI + 演示页 + HKMA 快照接入，19 项测试），供迁移对照，不再演进。
+
 > 用户在付款那一刻要做的决定：**这笔钱直接转，还是用保护方式转？**
 > 团队：3 人（2 coding + 1 整合/one-pager） · 仓库所有者：@Hans938 · 契约负责人：C
 > 状态：脚手架 + 契约 v0.1 完成；**推送至 `Bob_Hans_FinFlow` 待授权**

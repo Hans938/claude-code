@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "source": "本地合成数据 — 用户行为基线的历史交易（演示用，完全虚构）",
+    "provenance": "synthetic_demo_only",
+    "warning": "These transactions are fictional fixtures. They exist so the engine can derive baselines (typical amounts, active hours, daily frequency) and so false-positive tests can compare a payment against behavior history. Not real customer data.",
+    "generated_at": "2026-12-30"
+  },
+  "transactions": [
+    {"txn_id": "txn_y01_001", "user_id": "user_young_01", "recipient_id": "payee_friend_01", "amount_hkd": 280, "timestamp": "2026-12-27T19:40:00+08:00", "channel": "fps_sim"},
+    {"txn_id": "txn_y01_002", "user_id": "user_young_01", "recipient_id": "payee_friend_01", "amount_hkd": 320, "timestamp": "2026-12-28T20:15:00+08:00", "channel": "fps_sim"},
+    {"txn_id": "txn_y01_003", "user_id": "user_young_01", "recipient_id": "payee_shop_01", "amount_hkd": 650, "timestamp": "2026-12-28T21:02:00+08:00", "channel": "fps_sim"},
+    {"txn_id": "txn_y01_004", "user_id": "user_young_01", "recipient_id": "payee_shop_01", "amount_hkd": 540, "timestamp": "2026-12-29T13:20:00+08:00", "channel": "fps_sim"},
+    {"txn_id": "txn_y01_005", "user_id": "user_young_01", "recipient_id": "payee_friend_01", "amount_hkd": 95, "timestamp": "2026-12-29T12:05:00+08:00", "channel": "fps_sim"},
+    {"txn_id": "txn_p01_001", "user_id": "user_professional_01", "recipient_id": "payee_landlord_01", "amount_hkd": 1800, "timestamp": "2026-12-27T09:10:00+08:00", "channel": "fps_sim"},
+    {"txn_id": "txn_p01_002", "user_id": "user_professional_01", "recipient_id": "payee_utility_01", "amount_hkd": 300, "timestamp": "2026-12-27T09:30:00+08:00", "channel": "fps_sim"},
+    {"txn_id": "txn_p01_003", "user_id": "user_professional_01", "recipient_id": "payee_friend_02", "amount_hkd": 220, "timestamp": "2026-12-28T12:45:00+08:00", "channel": "fps_sim"},
+    {"txn_id": "txn_p01_004", "user_id": "user_professional_01", "recipient_id": "payee_landlord_01", "amount_hkd": 1850, "timestamp": "2026-12-29T08:55:00+08:00", "channel": "fps_sim"},
+    {"txn_id": "txn_p01_005", "user_id": "user_professional_01", "recipient_id": "payee_utility_01", "amount_hkd": 280, "timestamp": "2026-12-29T09:15:00+08:00", "channel": "fps_sim"},
+    {"txn_id": "txn_p01_006", "user_id": "user_professional_01", "recipient_id": "payee_friend_02", "amount_hkd": 260, "timestamp": "2026-12-30T13:05:00+08:00", "channel": "fps_sim"},
+    {"txn_id": "txn_p01_007", "user_id": "user_professional_01", "recipient_id": "payee_shop_01", "amount_hkd": 1750, "timestamp": "2026-12-30T19:40:00+08:00", "channel": "fps_sim"},
+    {"txn_id": "txn_f01_001", "user_id": "user_family_01", "recipient_id": "payee_grocery_01", "amount_hkd": 120, "timestamp": "2026-12-28T10:30:00+08:00", "channel": "fps_sim"},
+    {"txn_id": "txn_f01_002", "user_id": "user_family_01", "recipient_id": "payee_family_01", "amount_hkd": 380, "timestamp": "2026-12-28T17:20:00+08:00", "channel": "fps_sim"},
+    {"txn_id": "txn_f01_003", "user_id": "user_family_01", "recipient_id": "payee_grocery_01", "amount_hkd": 145, "timestamp": "2026-12-29T11:05:00+08:00", "channel": "fps_sim"},
+    {"txn_id": "txn_f01_004", "user_id": "user_family_01", "recipient_id": "payee_family_01", "amount_hkd": 420, "timestamp": "2026-12-30T18:40:00+08:00", "channel": "fps_sim"}
+  ]
+}
